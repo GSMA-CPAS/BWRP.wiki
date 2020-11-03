@@ -9,3 +9,6 @@ Detailed instructions for running and configuring components can be found in the
 * [Blockchain Adapter](https://github.com/GSMA-CPAS/BWRP-blockchain-adapter) - Mediation layer between webapp and Blockchain Peer / Chaincode
 * [Chaincode](https://github.com/GSMA-CPAS/BWRP-chaincode) - Hyperledger Fabric Chaincode
 * [Offchain DB Adaper](https://github.com/GSMA-CPAS/BWRP-offchain-db-adapter) - Mediation layer between chaincode and transient storage DB
+
+# Workflows
+[Exhanging documents off-chain](../Off-chain-document-exchange)
