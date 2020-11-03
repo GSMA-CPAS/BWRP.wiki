@@ -11,4 +11,4 @@ Detailed instructions for running and configuring components can be found in the
 * [Offchain DB Adaper](https://github.com/GSMA-CPAS/BWRP-offchain-db-adapter) - Mediation layer between chaincode and transient storage DB
 
 # Workflows
-[Exhanging documents off-chain](../Off-chain-document-exchange)
+[Exhanging documents off-chain](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange)
