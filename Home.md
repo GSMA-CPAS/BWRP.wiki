@@ -12,3 +12,6 @@ Detailed instructions for running and configuring components can be found in the
 
 # Workflows
 [Exhanging documents off-chain](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange)
+
+# Data Structures
+[Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
