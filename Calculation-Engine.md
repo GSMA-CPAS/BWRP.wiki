@@ -10,4 +10,4 @@ The following picture is a general overview of the calculation engine.
 
 A charging model defines the specific calculation that is carried out on a service. Every model implements the interface **IChargingCalculator**. Every calculation results in an intermediateresult.
 
-## Flat Iot
+## Flat IOT
