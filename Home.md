@@ -16,3 +16,6 @@ Detailed instructions for running and configuring components can be found in the
 
 # Data Structures
 [Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
+
+# Settlement Calculation
+[Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
