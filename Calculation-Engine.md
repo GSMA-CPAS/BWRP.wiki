@@ -4,6 +4,8 @@ also returns the intermediate results of every service.
 
 The following picture is a general overview of the calculation engine.
 
+[[images/CalculationEngine.png]]
+
 
 
 # Charging Models
