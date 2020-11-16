@@ -1,4 +1,12 @@
 # Calculation Engine
+## Contract structure proposal.
+The following is a proposal of the contract as a JSON document. The fields displayed here are those needed by the engine to run.
+This could mean that things like human-readable names etc.. need to be added to this structure, but it is not needed by the engine to do it's work.
+
+```
+```
+
+## Engine
 The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the total deal value and
 also returns the intermediate results of every service.
 
