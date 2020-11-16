@@ -53,5 +53,5 @@ A charging model defines the specific calculation that is carried out on a servi
 ## Charging plan
 
 A charging plan is list of tiers/threshold and a formula in the form of `FP + LP * Volume`. The total charge is the sum over
-these tiers. For every tier the volume can be calculate as follow. `V = max(0, min((VI-X1), X2-X1))` Where X1 and X2 are from and to
-and VI is the input volume. If To is INF then X2 = int64.max
+these tiers. For every tier the volume can be calculate as follow. `V = max(0, min((VI-X1), X2-X1))` Where `X1` and `X2` are from and to
+and `VI` is the input volume. If To is INF then X2 = int64.max
