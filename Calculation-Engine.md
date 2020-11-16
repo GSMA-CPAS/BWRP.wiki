@@ -4,6 +4,36 @@ The following is a proposal of the contract as a JSON document. The fields displ
 This could mean that things like human-readable names etc.. need to be added to this structure, but it is not needed by the engine to do it's work.
 
 ```
+{
+  "contract": {
+    "parts": [
+      {
+        "operators": [
+          "BELMO",
+          "FRF1",
+          "ESPRT"
+        ],
+        "condition": {},
+        "models": [
+          {
+            "service": "SMS",
+            "ratingplan": {
+              "unit": "MB",
+              "plan": [
+                {
+                  "from": "0",
+                  "to": "1500",
+                  "fixed": "0",
+                  "linear": "2"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ## Engine
