@@ -2,7 +2,7 @@ BWRP project heavily leverages the Hyperledger Fabric blockchain solution, which
 
 ## Multiple organisation reasoning
 
-Every organisation entity consist of the following components: peer, frontend, database, certificate authority (CA). The components are packaged as docker components and groups as Pods in Kubernetes and can be installed on the premises of each client organisation which joins the NOMAD network. There are several reasons for choosing this approach:
+Every organisation entity consist of the following components: peer, frontend, database, certificate authority (CA). The components are packaged as docker components and groups as Pods in Kubernetes and can be installed on the premises of each client organisation which joins the BWRP network. There are several reasons for choosing this approach:
 
 * Each participant in BWRP network can have control over its data (contracts) as well as administrative rights to the technical components. Sensitive data can therefore be stored on premise or on private cloud or even dedicated hardware, managed by the organisation.
 * Using the distributed blockchain architecture, a copy of the ledger is located on multiple organisations at the same time. Transactions flow is implemented by the orderer in the core network, where the consensus algorithm is implemented. This allows for much higher security, as there is no single point of failure and each organisation participates in the networks at the same level as all other organisations.
