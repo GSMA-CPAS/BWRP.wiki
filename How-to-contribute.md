@@ -24,3 +24,5 @@ Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](http
 ## Linting
 ### Go
 Developers writing Go code should align their code using Golang's default linter [golint](https://github.com/golang/lint).
+
+The chaincode repository contains a script performing formatting and linting: https://github.com/GSMA-CPAS/BWRP-chaincode/blob/master/hybrid/lint.sh
