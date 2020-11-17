@@ -1,5 +1,8 @@
 BWRP project heavily leverages the Hyperledger Fabric blockchain solution, which uses Docker and Kubernetes to orchestrate application and system level components. The BWRP networks consists of a CORE Network which includes the Orderer and the administrative organisation of the network. There can be multiple other organisations, which connect to the core network and between each other.
 
+The following figure depicts the preliminary architecture:
+[[images/WRP_HLF_Architecture_-_Peer_setup.png]]
+
 ## Multiple organisation reasoning
 
 Every organisation entity consist of the following components: peer, frontend, database, certificate authority (CA). The components are packaged as docker components and groups as Pods in Kubernetes and can be installed on the premises of each client organisation which joins the BWRP network. There are several reasons for choosing this approach:
