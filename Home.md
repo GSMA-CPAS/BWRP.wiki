@@ -1,7 +1,7 @@
 This wiki contains conceptual information about the BWRP project.
 
 ## General technical descriptions
-* [Technical overview](https://github.com/GSMA-CPAS/BWRP/wiki/Technical-Overview)
+* [General architecture](https://github.com/GSMA-CPAS/BWRP/wiki/General-architecture)
 * [How to contribute](https://github.com/GSMA-CPAS/BWRP/wiki/How-to-contribute)
 
 ## Components
@@ -19,9 +19,6 @@ Detailed instructions for running and configuring components can be found in the
 
 ## Data Structures
 [Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
-
-## Architecture
-[Architecture Overview](https://github.com/GSMA-CPAS/BWRP/wiki/Architecture-Overview)
 
 # Settlement Calculation
 [Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
