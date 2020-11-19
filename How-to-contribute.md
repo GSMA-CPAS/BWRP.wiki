@@ -12,7 +12,7 @@ Please create issues for tracking bugs and feature requests in the respective re
 
 Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](https://github.com/orgs/GSMA-CPAS/projects)
 
-* In order to track the status of an issue, they should be assigned to a project in the project board.
+* In order to track the status of an issue, they should be assigned to the project board.
 * An issue should state tasks that need to be conducted in order to solve the issue.
 * To pick up a task, developers should assign the issue to themselves.
 * As soon as work on an issue starts, the ticket should be moved to the `in progress` column of the board.
