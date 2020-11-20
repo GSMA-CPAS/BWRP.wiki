@@ -21,4 +21,4 @@ A Basic Simple End-to-End Operation will be as Below. From,
 5. Sending Usage
 6. Generate Settlement
 
-[[images/Common-Adapetr-Flow.png]]
+[[images/Common-Adapter-Flow.png]]
