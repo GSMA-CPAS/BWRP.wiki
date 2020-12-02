@@ -12,13 +12,11 @@ class Contract {
 		id: String,	
 		name?: String,
 		type?: String,	
-		authors?: String[], // Maybe something more involved than string, connecting to identities?
+		authors?: String,
 	},
 	
 	framework: {
-		contractParties: {
-			[PartyId]: { <?> }
-		}
+		contractParties: [PartyId],
 		term: {
 			start: DateTime,
 			end: DateTime | undefined,
@@ -52,7 +50,14 @@ class Contract {
 	
 	discounts: {
 		[PartyId]: {
-			condition: { <TODO> },
+			condition: { 
+				kind: ConditionKind,
+				commitment?: {
+					value: Decimal,
+					currency: Currency,
+					includingTaxes: Boolean
+				}
+			 },
 			serviceGroups: [
 				homeTadigs: (TadigCode | GroupCode)[]
 				visiorTadigs: (TadigCode | GroupCode)[],
