@@ -2,6 +2,7 @@ This wiki contains conceptual information about the BWRP project.
 
 ## General technical descriptions
 * [General architecture](https://github.com/GSMA-CPAS/BWRP/wiki/General-architecture)
+* [Signatures](https://github.com/GSMA-CPAS/BWRP/wiki/Signatures)
 * [How to contribute](https://github.com/GSMA-CPAS/BWRP/wiki/How-to-contribute)
 
 ## Components
