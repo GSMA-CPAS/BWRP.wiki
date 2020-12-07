@@ -291,7 +291,7 @@ Example copy of UI model:
 	}
 ```
 
-Example model instance (Differente data than the UI JSON above):
+Example model instance (Different data than the UI JSON above):
 ```
 {
    "body":{
@@ -502,4 +502,5 @@ Example model instance (Differente data than the UI JSON above):
       "type":"contract",
       "version":"1.0"
    }
-}```
+}
+```
