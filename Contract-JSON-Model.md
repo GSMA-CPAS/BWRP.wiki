@@ -1,7 +1,5 @@
 # Below is the proposed JSON model for the contract for the current version
 
-Missing: Examples (of both an instance and an example of a model in "UI JSON")
-
 The model is in pseudocode similar to Typescript notation.
 
 ```
