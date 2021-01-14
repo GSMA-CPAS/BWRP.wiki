@@ -153,8 +153,8 @@ The following details the testing levels expected to be applied and the primary 
 BWR project and its components must be tested on two server system (per say App01 and App02). The Operator specific HLF nodes, GSMA, and orderer nodes are distributed as per the following format:
 
 1. App01
-  1. Orderer Node
-  2. DTAG HLF Node
+> 1. Orderer Node
+> 2. DTAG HLF Node
 2. App02
   1. TMUS HLF Node
   2. GSMA HLF Node
