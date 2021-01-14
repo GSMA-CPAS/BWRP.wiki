@@ -182,29 +182,5 @@ The following tools and documents are used for testing:
 - Dummy contract, usage data will be used to test various transaction flows and respective APIs&#39;
 - All the databases used will have required indexes.
 
-# Definitions
-
-The following acronyms and terms have been used throughout this document:
-
-| **Term/Acronym** | **Definition** |
-| --- | --- |
-|
- |
- |
-|
- |
- |
-|
- |
- |
-|
- |
- |
-|
- |
- |
-|
- |
- |
 
 Blockchain Wholesale Roaming, version 0.1 Page 1 of 11
