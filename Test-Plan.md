@@ -42,10 +42,8 @@ _Purpose: To describe the scope of testing of BWRP_
 
 **[6. Definitions 9](#_Toc60999930)**
 
-1.
 # Overview
 
-  1.
 ## Purpose
 
 The purpose of this document is to define the scope of testing which is required for Blockchain Wholesale Roaming project. It covers the following:
@@ -54,7 +52,6 @@ The purpose of this document is to define the scope of testing which is required
 - Test strategy for the levels and types of test for this release.
 - Any risks, issues, assumptions, and test dependencies.
 
-  1.
 ## Scope
 
 This document details the testing that will be performed by the Mobileum team for the Blockchain Wholesale Roaming project. It defines the overall testing requirements and provides an integrated view of the project test activities. Its purpose is to document the following:
