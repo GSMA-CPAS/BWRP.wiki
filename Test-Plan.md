@@ -6,27 +6,6 @@ Blockchain Wholesale Roaming
 
 _Purpose: To describe the scope of testing of BWRP_
 
-**Revision History**
-
-| **Date** | **Version** | **Author** | **Description** |
-| --- | --- | --- | --- |
-| 06-01-2021 | 0.1 | Dhruv Agarwal and Tilak Vardhan | Initial Document |
-|
- |
- |
- |
- |
-|
- |
- |
- |
- |
-|
- |
- |
- |
- |
-
 **Table of Contents**
 
 **[1. Overview 3](#_Toc60999914)**
