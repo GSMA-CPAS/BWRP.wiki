@@ -7,12 +7,11 @@ The document ID is a 32 byte random string that should be hard to guess to mitig
 	"header": {
 		"version": "1.0",
 		"type": "contract",
-		"documentId": "1234",
+		"referenceId": "1234",
 		"msps": {
-			"DTAG": {"minSignatures": 2, "newAttribute": "abc", ... },
-			"TMUS": {"minSignatures": 2, "newAttribute": "abc", ...}
-		},
-		"timestamp": ""
+			"DTAG": {"minSignatures": 2},
+			"TMUS": {"minSignatures": 2}
+		}
 	},
 	"body": { 
 		...
