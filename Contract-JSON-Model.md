@@ -67,13 +67,15 @@ class Contract {
 						ratingPlan: {
 							kind: RatingPlanKind,
 							rate: {
-								thresholds: [
+								thresholds?: [
 									{
 										start: Decimal,
 										fixedPrice: Decimal,
 										linearPrice: Decimal,
 									}
-								]
+								],
+                                                                fixedPrice?: Decimal,
+                                                                linearPrice?: Decimal,
 							},
 							| (balancedRate, unbalancedRate)...
 						}
