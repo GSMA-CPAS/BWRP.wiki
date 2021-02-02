@@ -61,6 +61,7 @@ class Contract {
 				visiorTadigs: (TadigCode | GroupCode)[],
 				services: [
 					service: ServiceCode,
+                                        includedInCommitment: Boolean,
 					usagePricing?: {
 						unit: UnitCode,
 						ratingPlan: {
