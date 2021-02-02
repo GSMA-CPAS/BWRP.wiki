@@ -310,6 +310,7 @@ Example model instance (Different data than the UI JSON above):
                   "services":[
                      {
                         "service":"MOC Back Home",
+                        "includedInCommitment":false,
                         "usagePricing":{
                            "unit":"XXX",
                            "ratingPlan":{
@@ -353,6 +354,7 @@ Example model instance (Different data than the UI JSON above):
                   "services":[
                      {
                         "service":"M2M",
+                        "includedInCommitment":true,
                         "usagePricing":{
                            "unit":"XXX",
                            "ratingPlan":{
@@ -405,6 +407,7 @@ Example model instance (Different data than the UI JSON above):
                   "services":[
                      {
                         "service":"MTC",
+                        "includedInCommitment":true,
                         "usagePricing":{
                            "unit":"asdg",
                            "ratingPlan":{
