@@ -17,7 +17,8 @@ Detailed instructions for running and configuring components can be found in the
 * [Calculation Service](https://github.com/GSMA-CPAS/BWRP-calculation-service) - Calculates the deal value contains a library and an API
 
 ## Workflows
-[Exhanging documents off-chain](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange)
+* [Exhanging documents off-chain](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange)
+* [Signing a document](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Signature-Process)
 
 ## Data Structures
 [Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
