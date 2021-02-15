@@ -1,40 +1,282 @@
 # Calculation Engine
-## Contract structure proposal.
-The following is a proposal of the contract as a JSON document. The fields displayed here are those needed by the engine to run.
-This could mean that things like human-readable names etc.. need to be added to this structure, but it is not needed by the engine to do it's work.
+## API
+The Calculation Engine module provides an API to request calculation of a discount agreements for given usage data.
+The result is the deal value that can be used for settlements
 
-```
-{
-  "contract": {
-    "parts": [
+POST http://<ip address>:8080/calculate
+
+### API request body
+The API requires discount agreement information and usage data
+
+Example:
+{   
+  "discounts":{
+    "HOME":{
+      "serviceGroups":[
       {
-        "operators": [
-          "BELMO",
-          "FRF1",
-          "ESPRT"
-        ],
-        "condition": {},
-        "models": [
+        "homeTadigs":["HOR1"],
+        "visitorTadigs":["HOR2"],
+        "services":[
+        {
+          "service" : "SMSMO",
+          "usagePricing": 
           {
-            "service": "SMS",
-            "ratingplan": {
-              "unit": "MB",
-              "plan": [
+            "ratingPlan": {
+              "rate": {
+                "thresholds": [
                 {
-                  "from": "0",
-                  "to": "1500",
-                  "fixed": "0",
-                  "linear": "2"
-                }
-              ]
+                  "start": 0,
+                  "linearPrice":5
+                },
+                {
+                  "start": 1500,
+                  "linearPrice":3
+                }]
+              }
             }
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "service" : "MOC",
+          "usagePricing": {
+            "ratingPlan": {
+              "rate": {
+                "thresholds": [
+                {
+                  "start": 0,
+                  "fixedPrice":1500
+                }]
+              }
+            }
+          }
+        },
+        {
+          "service" : "VOLTE",
+          "usagePricing": 
+          {
+            "ratingPlan": 
+            {
+              "balancedRate": 
+              {
+                "value": 10
+              },
+              "unbalancedRate": {
+                "value": 20
+              }
+            }
+          }
+        },
+        {
+          "service" : "MOC EU",
+          "usagePricing": {
+            "ratingPlan": {
+              "rate": {
+                "linearPrice": 12
+              }
+            }
+          }
+        }]
+      }]
+    },
+    "VISITOR": {
+      "serviceGroups":[
+      {
+       "homeTadigs":["HOR2"],
+       "visitorTadigs":["HOR1"],
+       "services":[
+       { 
+         "service" : "SMSMO",
+         "usagePricing": {
+           "ratingPlan": {
+             "rate": {
+               "thresholds": [
+               {
+                "start": 0,
+                "fixedPrice":5000
+               }]
+             }
+           }
+         }
+       },
+       {
+         "service" : "MOC",
+         "usagePricing": {
+           "ratingPlan": {
+             "rate": {
+               "thresholds": [
+               {
+                 "start": 0,
+                 "fixedPrice":3000
+               }]
+             }
+           }
+         }
+       },
+       {
+         "service" : "VOLTE",
+         "usagePricing": {
+           "ratingPlan": {
+             "balancedRate": {
+               "value": 10
+             },
+             "unbalancedRate": {
+               "value": 20
+             }
+           }
+         }
+       },
+       {
+         "service" : "MOC EU",
+         "usagePricing": {
+           "ratingPlan": {
+             "rate": {
+               "linearPrice": 15
+             }
+           }
+         }
+       }]
+     }]
+   }
+  },
+  "usage":[
+  {
+    "service": "SMSMO", 
+    "volume": 3000,
+    "charge": 1007,
+    "homeTadig": "HOR1",
+    "visitorTadig": "HOR2"
+   },
+   {
+     "service": "MOC", 
+     "volume": 2000,
+     "charge": 1005,
+     "homeTadig": "HOR2",
+     "visitorTadig": "HOR1" 
+   },
+   {
+     "service": "MOC",
+     "volume": 5000, 
+     "charge": 3003,
+     "homeTadig": "HOR1",
+     "visitorTadig": "HOR2"
+   },
+   {
+     "service": "VOLTE",
+     "volume": 3000,
+     "charge": 1000,
+     "homeTadig": "HOR1",
+     "visitorTadig": "HOR2"
+   },
+   {
+     "service": "VOLTE",
+     "volume": 2000,
+     "charge": 800,
+     "homeTadig": "HOR2",
+     "visitorTadig": "HOR1"
+   },
+   {
+     "service": "MOC EU",
+     "volume": 6000,
+     "charge": 800,
+     "homeTadig": "HOR1",
+     "visitorTadig": "HOR2"
+   },
+   {
+     "service": "MOC EU",
+     "volume": 4000,
+     "charge": 800,
+     "homeTadig": "HOR2",
+     "visitorTadig": "HOR1"
+   }]
 }
 ```
+### API response
+
+{
+    "intermediateResults": [
+        {
+            "service": "SMSMO",
+            "homeTadigs": [
+                "HOR1"
+            ],
+            "visitorTadigs": [
+                "HOR2"
+            ],
+            "dealValue": 12000
+        },
+        {
+            "service": "MOC",
+            "homeTadigs": [
+                "HOR1"
+            ],
+            "visitorTadigs": [
+                "HOR2"
+            ],
+            "dealValue": 1500
+        },
+        {
+            "service": "VOLTE",
+            "homeTadigs": [
+                "HOR1"
+            ],
+            "visitorTadigs": [
+                "HOR2"
+            ],
+            "dealValue": 40000
+        },
+        {
+            "service": "MOC EU",
+            "homeTadigs": [
+                "HOR1"
+            ],
+            "visitorTadigs": [
+                "HOR2"
+            ],
+            "dealValue": 72000
+        },
+        {
+            "service": "SMSMO",
+            "homeTadigs": [
+                "HOR2"
+            ],
+            "visitorTadigs": [
+                "HOR1"
+            ],
+            "dealValue": 0
+        },
+        {
+            "service": "MOC",
+            "homeTadigs": [
+                "HOR2"
+            ],
+            "visitorTadigs": [
+                "HOR1"
+            ],
+            "dealValue": 3000
+        },
+        {
+            "service": "VOLTE",
+            "homeTadigs": [
+                "HOR2"
+            ],
+            "visitorTadigs": [
+                "HOR1"
+            ],
+            "dealValue": 20000
+        },
+        {
+            "service": "MOC EU",
+            "homeTadigs": [
+                "HOR2"
+            ],
+            "visitorTadigs": [
+                "HOR1"
+            ],
+            "dealValue": 60000
+        }
+    ]
+}
+
 
 ## Engine
 The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the total deal value and
