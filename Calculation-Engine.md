@@ -9,6 +9,7 @@ POST http://<ip address>:8080/calculate
 The API requires discount agreement information and usage data
 
 Example:
+```
 {   
   "discounts":{
     "HOME":{
