@@ -12,3 +12,6 @@ https://github.com/GSMA-CPAS/BWRP-blockchain-adapter/BlockchainAdapterPostman.js
 
 https://github.com/GSMA-CPAS/BWRP-common-adapter/tree/master/server/test
 
+### 4.) Atomic Setup - Tested scripts manually and added results below-
+https://github.com/GSMA-CPAS/BWRP/tree/master/atomic_setup/tests/Atomic_Setup_TestCases.xlsx
+
