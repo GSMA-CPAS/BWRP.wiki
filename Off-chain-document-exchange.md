@@ -62,5 +62,5 @@ rerferenceValue := hash(referenceId <concat> payloadHash)
 
 Stores reference value at reference key (embedded in composite key)
 
-composite key: "owner~type~key~txid"
+composite key: ``"owner~type~key~txid"``
 with type = {'SIGNATURE', 'PAYLOADLINK'}
