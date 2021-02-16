@@ -5,7 +5,7 @@ Header Format
 
 Following parameters are included in the document header –
 
-1.	Version (“version”): Document version, any change in the document will cause change in the version.
+1.	**Version (“version”)**: Document version, any change in the document will cause change in the version.
 2.	Type (“type”): Described the type of the document. E.g., “contract”, “usage”, “settlement”, etc.
 3.	DocumentId (“documentId”): Unique document ID assigned the Blockchain’s offchain Adapter.
 4.	ContractId (“contractId”): Any “usage” or “settlement” document will be associated to a specific contact. Thus, this attribute’s value describes the “documentID” of the Contract document.
