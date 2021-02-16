@@ -1,4 +1,4 @@
-This section explains the structure of Settlement JSON document which is to be used in BWR.
+This document explains the structure of Settlement JSON document which is to be used in BWR.
 It is assumed that MSP initiating the settlement is considered as “fromMSP” or “senderMSP”, whereas the partner MSP with whom settlement is to be made is considered as “toMSP” or “receiverMSP”.
 
 Header Format
