@@ -35,7 +35,7 @@ Computes:
 ```
 storageKey := createStorageKey(mspid, referenceId)
 signatures := getSignatures(storageKey)
-signaturePayload := MSP <concat> referenceId <concat> ledger[hash(referenceId)]
+signaturePayload := hash(MSP <concat> referenceId <concat> ledger[hash(referenceId)])
 
 forEach s in signatures:
      verifySignature(s.signatur, s.certs, signaturePayload)
