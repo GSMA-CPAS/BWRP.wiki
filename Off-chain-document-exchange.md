@@ -39,7 +39,7 @@ assert(storedHash == payloadHash)
 
 Stores private document in local database. No private information is leaked to third parties
 
-## 3. CalculateReferencePayloadLink() - Chaincode
+## 3. CreateReferencePayloadLink() - Chaincode
 
 *local query* -> no ledger transaction, cannot be observed by other participants!
 
