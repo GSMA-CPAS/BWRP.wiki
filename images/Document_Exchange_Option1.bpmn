@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_0kdjaa1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="3.7.1">
+  <bpmn:collaboration id="Collaboration_0s97alz">
+    <bpmn:participant id="Participant_1y7bvsy" name="Org1" processRef="Process_19ok4ts" />
+    <bpmn:participant id="Participant_0sgkcnz" name="Org2" processRef="Process_16xf6f8" />
+    <bpmn:messageFlow id="Flow_1e7459v" sourceRef="Activity_1uejqtc" targetRef="Event_1mw5ev3" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_19ok4ts" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0zxir4b</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Activity_0htfh8s" name="Create Contract Document">
+      <bpmn:incoming>Flow_0zxir4b</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ohevss</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1hjswl8" name="Sign Document">
+      <bpmn:incoming>Flow_0ohevss</bpmn:incoming>
+      <bpmn:outgoing>Flow_04djvxv</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_1n83d7h">
+      <bpmn:incoming>Flow_04djvxv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1fy9vrk</bpmn:outgoing>
+      <bpmn:outgoing>Flow_151u3wy</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_0ep6mmb">
+      <bpmn:incoming>Flow_0h7hakg</bpmn:incoming>
+      <bpmn:incoming>Flow_1i1ww1u</bpmn:incoming>
+      <bpmn:outgoing>Flow_1b6w6b5</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sendTask id="Activity_1uejqtc" name="Share signed Document">
+      <bpmn:incoming>Flow_1b6w6b5</bpmn:incoming>
+      <bpmn:outgoing>Flow_05go7c5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="Activity_1kwsw3e" name="Store Signature on Ledger">
+      <bpmn:incoming>Flow_151u3wy</bpmn:incoming>
+      <bpmn:outgoing>Flow_1i1ww1u</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_0r9fibg">
+        <bpmn:targetRef>DataStoreReference_1bbjfqc</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Activity_0jiaaum" name="Store signed Document in local Database">
+      <bpmn:incoming>Flow_1fy9vrk</bpmn:incoming>
+      <bpmn:outgoing>Flow_0h7hakg</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1cn9ug2">
+        <bpmn:targetRef>DataStoreReference_0qlrd7e</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataStoreReference id="DataStoreReference_0qlrd7e" name="Local Database" />
+    <bpmn:dataStoreReference id="DataStoreReference_1bbjfqc" name="Distributed Ledger Node" />
+    <bpmn:sequenceFlow id="Flow_0zxir4b" sourceRef="StartEvent_1" targetRef="Activity_0htfh8s" />
+    <bpmn:sequenceFlow id="Flow_0ohevss" sourceRef="Activity_0htfh8s" targetRef="Activity_1hjswl8" />
+    <bpmn:sequenceFlow id="Flow_04djvxv" sourceRef="Activity_1hjswl8" targetRef="Gateway_1n83d7h" />
+    <bpmn:sequenceFlow id="Flow_1fy9vrk" sourceRef="Gateway_1n83d7h" targetRef="Activity_0jiaaum" />
+    <bpmn:sequenceFlow id="Flow_151u3wy" sourceRef="Gateway_1n83d7h" targetRef="Activity_1kwsw3e" />
+    <bpmn:sequenceFlow id="Flow_0h7hakg" sourceRef="Activity_0jiaaum" targetRef="Gateway_0ep6mmb" />
+    <bpmn:sequenceFlow id="Flow_1i1ww1u" sourceRef="Activity_1kwsw3e" targetRef="Gateway_0ep6mmb" />
+    <bpmn:sequenceFlow id="Flow_1b6w6b5" sourceRef="Gateway_0ep6mmb" targetRef="Activity_1uejqtc" />
+    <bpmn:endEvent id="Event_04ubmsk">
+      <bpmn:incoming>Flow_05go7c5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_05go7c5" sourceRef="Activity_1uejqtc" targetRef="Event_04ubmsk" />
+    <bpmn:task id="Activity_01m3317" name="Store Signature in local Database">
+      <bpmn:incoming>Flow_02f4faf</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qai4aj</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_0sua4l9">
+        <bpmn:targetRef>DataStoreReference_0qlrd7e</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_0s6kujv">
+      <bpmn:incoming>Flow_1qai4aj</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Event_0d3o8ix" name="New Signature">
+      <bpmn:outgoing>Flow_0yv5nth</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_054nduw">
+        <bpmn:condition xsi:type="bpmn:tFormalExpression" />
+      </bpmn:conditionalEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0yv5nth" sourceRef="Event_0d3o8ix" targetRef="Activity_1mhvpu8" />
+    <bpmn:sequenceFlow id="Flow_02f4faf" sourceRef="Activity_1mhvpu8" targetRef="Activity_01m3317" />
+    <bpmn:sequenceFlow id="Flow_1qai4aj" sourceRef="Activity_01m3317" targetRef="Event_0s6kujv" />
+    <bpmn:task id="Activity_1mhvpu8" name="Verify Signture of Org2 on Ledger">
+      <bpmn:incoming>Flow_0yv5nth</bpmn:incoming>
+      <bpmn:outgoing>Flow_02f4faf</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1u7ba4o">
+        <bpmn:targetRef>DataStoreReference_1bbjfqc</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+  </bpmn:process>
+  <bpmn:process id="Process_16xf6f8" isExecutable="false">
+    <bpmn:task id="Activity_0nbwcdl" name="Verify Signature of Org1 on Ledger">
+      <bpmn:incoming>Flow_1y7oj5c</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qn6z1n</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1quk7lw">
+        <bpmn:targetRef>DataStoreReference_0s48zzk</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_12zxexq">
+      <bpmn:incoming>Flow_0qn6z1n</bpmn:incoming>
+      <bpmn:outgoing>Flow_0542inz</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0yp42ys</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_09ehehu" name="Sign Document">
+      <bpmn:incoming>Flow_0542inz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0kngqmj</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_1a02kw2">
+      <bpmn:incoming>Flow_0kngqmj</bpmn:incoming>
+      <bpmn:outgoing>Flow_0pdr6by</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07gntim</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Activity_1a3azp1" name="Store Signature on Ledger">
+      <bpmn:incoming>Flow_0pdr6by</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mseakc</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1tiidcf">
+        <bpmn:targetRef>DataStoreReference_0s48zzk</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Activity_09tdevr" name="Store signed Document in local Database">
+      <bpmn:incoming>Flow_07gntim</bpmn:incoming>
+      <bpmn:outgoing>Flow_12dja48</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1o56rws">
+        <bpmn:targetRef>DataStoreReference_11kfmmb</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_0rysz56">
+      <bpmn:incoming>Flow_0yp42ys</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="DataStoreReference_11kfmmb" name="Local Database" />
+    <bpmn:startEvent id="Event_1mw5ev3">
+      <bpmn:outgoing>Flow_1y7oj5c</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0vpzdca" />
+    </bpmn:startEvent>
+    <bpmn:dataStoreReference id="DataStoreReference_0s48zzk" name="Distributed Ledger Node" />
+    <bpmn:sequenceFlow id="Flow_1y7oj5c" sourceRef="Event_1mw5ev3" targetRef="Activity_0nbwcdl" />
+    <bpmn:sequenceFlow id="Flow_0qn6z1n" sourceRef="Activity_0nbwcdl" targetRef="Gateway_12zxexq" />
+    <bpmn:sequenceFlow id="Flow_0542inz" name="Signature&#10;is valid" sourceRef="Gateway_12zxexq" targetRef="Activity_09ehehu" />
+    <bpmn:sequenceFlow id="Flow_0yp42ys" name="Signature is invalid" sourceRef="Gateway_12zxexq" targetRef="Event_0rysz56" />
+    <bpmn:sequenceFlow id="Flow_0kngqmj" sourceRef="Activity_09ehehu" targetRef="Gateway_1a02kw2" />
+    <bpmn:sequenceFlow id="Flow_0pdr6by" sourceRef="Gateway_1a02kw2" targetRef="Activity_1a3azp1" />
+    <bpmn:sequenceFlow id="Flow_07gntim" sourceRef="Gateway_1a02kw2" targetRef="Activity_09tdevr" />
+    <bpmn:sequenceFlow id="Flow_12dja48" sourceRef="Activity_09tdevr" targetRef="Gateway_0lokl98" />
+    <bpmn:sequenceFlow id="Flow_0mseakc" sourceRef="Activity_1a3azp1" targetRef="Gateway_0lokl98" />
+    <bpmn:sequenceFlow id="Flow_1y08vho" sourceRef="Gateway_0lokl98" targetRef="Event_07lthla" />
+    <bpmn:parallelGateway id="Gateway_0lokl98">
+      <bpmn:incoming>Flow_12dja48</bpmn:incoming>
+      <bpmn:incoming>Flow_0mseakc</bpmn:incoming>
+      <bpmn:outgoing>Flow_1y08vho</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:endEvent id="Event_07lthla">
+      <bpmn:incoming>Flow_1y08vho</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0s97alz">
+      <bpmndi:BPMNShape id="Participant_1y7bvsy_di" bpmnElement="Participant_1y7bvsy" isHorizontal="true">
+        <dc:Bounds x="129" y="80" width="1409" height="410" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1b6w6b5_di" bpmnElement="Flow_1b6w6b5">
+        <di:waypoint x="885" y="257" />
+        <di:waypoint x="940" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1i1ww1u_di" bpmnElement="Flow_1i1ww1u">
+        <di:waypoint x="770" y="160" />
+        <di:waypoint x="860" y="160" />
+        <di:waypoint x="860" y="232" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0h7hakg_di" bpmnElement="Flow_0h7hakg">
+        <di:waypoint x="770" y="410" />
+        <di:waypoint x="860" y="410" />
+        <di:waypoint x="860" y="282" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_151u3wy_di" bpmnElement="Flow_151u3wy">
+        <di:waypoint x="570" y="232" />
+        <di:waypoint x="570" y="160" />
+        <di:waypoint x="670" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1fy9vrk_di" bpmnElement="Flow_1fy9vrk">
+        <di:waypoint x="570" y="282" />
+        <di:waypoint x="570" y="410" />
+        <di:waypoint x="670" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04djvxv_di" bpmnElement="Flow_04djvxv">
+        <di:waypoint x="520" y="257" />
+        <di:waypoint x="545" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ohevss_di" bpmnElement="Flow_0ohevss">
+        <di:waypoint x="370" y="257" />
+        <di:waypoint x="420" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zxir4b_di" bpmnElement="Flow_0zxir4b">
+        <di:waypoint x="215" y="257" />
+        <di:waypoint x="270" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05go7c5_di" bpmnElement="Flow_05go7c5">
+        <di:waypoint x="1040" y="257" />
+        <di:waypoint x="1102" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yv5nth_di" bpmnElement="Flow_0yv5nth">
+        <di:waypoint x="1138" y="380" />
+        <di:waypoint x="1170" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_02f4faf_di" bpmnElement="Flow_02f4faf">
+        <di:waypoint x="1270" y="380" />
+        <di:waypoint x="1320" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qai4aj_di" bpmnElement="Flow_1qai4aj">
+        <di:waypoint x="1420" y="380" />
+        <di:waypoint x="1472" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="179" y="239" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0htfh8s_di" bpmnElement="Activity_0htfh8s">
+        <dc:Bounds x="270" y="217" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1hjswl8_di" bpmnElement="Activity_1hjswl8">
+        <dc:Bounds x="420" y="217" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0r4pfxm_di" bpmnElement="Gateway_1n83d7h">
+        <dc:Bounds x="545" y="232" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1kgq2hq_di" bpmnElement="Gateway_0ep6mmb">
+        <dc:Bounds x="835" y="232" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_115r139_di" bpmnElement="Activity_1uejqtc">
+        <dc:Bounds x="940" y="217" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kwsw3e_di" bpmnElement="Activity_1kwsw3e">
+        <dc:Bounds x="670" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jiaaum_di" bpmnElement="Activity_0jiaaum">
+        <dc:Bounds x="670" y="370" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataStoreReference_0qlrd7e_di" bpmnElement="DataStoreReference_0qlrd7e">
+        <dc:Bounds x="895" y="415" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="882" y="385" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataStoreReference_1bbjfqc_di" bpmnElement="DataStoreReference_1bbjfqc">
+        <dc:Bounds x="965" y="105" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="959" y="162" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_04ubmsk_di" bpmnElement="Event_04ubmsk">
+        <dc:Bounds x="1102" y="239" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_01m3317_di" bpmnElement="Activity_01m3317">
+        <dc:Bounds x="1320" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0s6kujv_di" bpmnElement="Event_0s6kujv">
+        <dc:Bounds x="1472" y="362" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0eyvf22_di" bpmnElement="Event_0d3o8ix">
+        <dc:Bounds x="1102" y="362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1084" y="405" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fn7ytr_di" bpmnElement="Activity_1mhvpu8">
+        <dc:Bounds x="1170" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_0sgkcnz_di" bpmnElement="Participant_0sgkcnz" isHorizontal="true">
+        <dc:Bounds x="129" y="520" width="1111" height="340" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1y08vho_di" bpmnElement="Flow_1y08vho">
+        <di:waypoint x="945" y="690" />
+        <di:waypoint x="992" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mseakc_di" bpmnElement="Flow_0mseakc">
+        <di:waypoint x="860" y="600" />
+        <di:waypoint x="920" y="600" />
+        <di:waypoint x="920" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12dja48_di" bpmnElement="Flow_12dja48">
+        <di:waypoint x="860" y="780" />
+        <di:waypoint x="920" y="780" />
+        <di:waypoint x="920" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07gntim_di" bpmnElement="Flow_07gntim">
+        <di:waypoint x="700" y="715" />
+        <di:waypoint x="700" y="780" />
+        <di:waypoint x="760" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pdr6by_di" bpmnElement="Flow_0pdr6by">
+        <di:waypoint x="700" y="665" />
+        <di:waypoint x="700" y="600" />
+        <di:waypoint x="760" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0kngqmj_di" bpmnElement="Flow_0kngqmj">
+        <di:waypoint x="640" y="690" />
+        <di:waypoint x="675" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yp42ys_di" bpmnElement="Flow_0yp42ys">
+        <di:waypoint x="450" y="715" />
+        <di:waypoint x="450" y="810" />
+        <di:waypoint x="572" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="476" y="776" width="59" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0542inz_di" bpmnElement="Flow_0542inz">
+        <di:waypoint x="475" y="690" />
+        <di:waypoint x="540" y="690" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="482" y="656" width="48" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qn6z1n_di" bpmnElement="Flow_0qn6z1n">
+        <di:waypoint x="370" y="690" />
+        <di:waypoint x="425" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1y7oj5c_di" bpmnElement="Flow_1y7oj5c">
+        <di:waypoint x="218" y="690" />
+        <di:waypoint x="270" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_0nbwcdl_di" bpmnElement="Activity_0nbwcdl">
+        <dc:Bounds x="270" y="650" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_12zxexq_di" bpmnElement="Gateway_12zxexq" isMarkerVisible="true">
+        <dc:Bounds x="425" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_09ehehu_di" bpmnElement="Activity_09ehehu">
+        <dc:Bounds x="540" y="650" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1a54va8_di" bpmnElement="Gateway_1a02kw2">
+        <dc:Bounds x="675" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a3azp1_di" bpmnElement="Activity_1a3azp1">
+        <dc:Bounds x="760" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_09tdevr_di" bpmnElement="Activity_09tdevr">
+        <dc:Bounds x="760" y="740" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0rysz56_di" bpmnElement="Event_0rysz56">
+        <dc:Bounds x="572" y="792" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataStoreReference_11kfmmb_di" bpmnElement="DataStoreReference_11kfmmb">
+        <dc:Bounds x="955" y="785" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="942" y="842" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_13vejm1_di" bpmnElement="Event_1mw5ev3">
+        <dc:Bounds x="182" y="672" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataStoreReference_0s48zzk_di" bpmnElement="DataStoreReference_0s48zzk">
+        <dc:Bounds x="425" y="595" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="418" y="558" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1oaoxg0_di" bpmnElement="Gateway_0lokl98">
+        <dc:Bounds x="895" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_07lthla_di" bpmnElement="Event_07lthla">
+        <dc:Bounds x="992" y="672" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1u7ba4o_di" bpmnElement="DataOutputAssociation_1u7ba4o">
+        <di:waypoint x="1220" y="340" />
+        <di:waypoint x="1220" y="200" />
+        <di:waypoint x="1015" y="122" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_0r9fibg_di" bpmnElement="DataOutputAssociation_0r9fibg">
+        <di:waypoint x="770" y="140" />
+        <di:waypoint x="965" y="122" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1cn9ug2_di" bpmnElement="DataOutputAssociation_1cn9ug2">
+        <di:waypoint x="770" y="418" />
+        <di:waypoint x="895" y="438" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_0sua4l9_di" bpmnElement="DataOutputAssociation_0sua4l9">
+        <di:waypoint x="1370" y="420" />
+        <di:waypoint x="1370" y="450" />
+        <di:waypoint x="945" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1quk7lw_di" bpmnElement="DataOutputAssociation_1quk7lw">
+        <di:waypoint x="370" y="661" />
+        <di:waypoint x="425" y="629" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1tiidcf_di" bpmnElement="DataOutputAssociation_1tiidcf">
+        <di:waypoint x="760" y="580" />
+        <di:waypoint x="475" y="617" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1o56rws_di" bpmnElement="DataOutputAssociation_1o56rws">
+        <di:waypoint x="860" y="789" />
+        <di:waypoint x="955" y="806" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e7459v_di" bpmnElement="Flow_1e7459v">
+        <di:waypoint x="990" y="297" />
+        <di:waypoint x="990" y="540" />
+        <di:waypoint x="200" y="540" />
+        <di:waypoint x="200" y="672" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

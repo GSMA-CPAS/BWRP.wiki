@@ -1,6 +1,8 @@
 Documents containing confidential information should be shared off-chain between partner organsiations.
 The business relationship between partner organisations should not be revealed to other participants of the blockchain network.
-As Hyperledger Fabric's (HLF) private data collections reveal such relationships through endorsements or collection definitions, another solution is approached.
+As Hyperledger Fabric's (HLF) private data collections reveal such relationships through endorsements or collection definitions, another solution is required.
+
+During the conceptualization phase, mainly two approaches were discussed: Using an external data sharing service or utilizing HLF by querying chaincode on another organization's peer. The approaches are explained on [this page](Off-chain-document-exchange-comparison.md). As the HLF-based solution is benefitial from a maintanance standpoint, we proceed with this approach.
 
 Instead of initiating a transaction that is logged on the ledger, documents are sent by initiating a chaincode query on the receiving party's HLF peer that retrieves and stores the document.
 Query functions are not distributed among other peers in the network.
