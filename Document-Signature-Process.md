@@ -22,7 +22,7 @@ The signaure process is depicted in the following diagram, please also note the 
 
 **Parameter**: mspid, referenceId
 
-**Returns**: hash(msp <concat> referenceId)
+**Returns**: hash(msp ``<concat>`` referenceId)
 
 # 3. VerifySignatures() - Chaincode
 
