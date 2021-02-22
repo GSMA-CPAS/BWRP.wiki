@@ -10,6 +10,7 @@
 * Signatures include body and header ([Document Structure](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure))
     * Including the header ensures agreement on header content, e.g. min. signatures
     * Header must be available for signing
+* [Click here](User-certificates) for a detailed description of the user certificate format and revocation mechanism
 
 ## Document Hash
 * Hash is stored on the ledger to facilitate document validation
