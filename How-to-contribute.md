@@ -21,6 +21,18 @@ Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](http
 * In case all tasks are finished and the respective branches are merged, the issue is closed.
 * Finally, the issue is moved to the `done` column on the projects board.
 
+## Versioning
+To indicate compatible components, tags are used.
+For reproducability, the same tag is used accross all components, showing that they are interoperable end-to-end.
+Any developer can check out the components at a given tag to retrieve a working version.
+
+Package tags are format in the following way: `packaged_YEAR_MONTH_DAY`
+
+For example: `packaged_2021_02_16`
+
+The reasoning is exemplified in the following issue: https://github.com/GSMA-CPAS/BWRP/issues/26
+
+
 ## Linting
 ### Go
 Developers writing Go code should align their code using Golang's default linter [golint](https://github.com/golang/lint).
