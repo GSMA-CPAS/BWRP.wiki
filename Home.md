@@ -21,7 +21,8 @@ Detailed instructions for running and configuring components can be found in the
 * [Signing a document](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Signature-Process)
 
 ## Data Structures
-[Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
+* [Document structure used in off-chain communication](https://github.com/GSMA-CPAS/BWRP/wiki/Document-Structure)
+* [User certificates](User-certificates)
 
 ## Settlement Calculation
-[Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
+* [Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
