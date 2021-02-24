@@ -2,6 +2,9 @@
 
 The model is in pseudocode similar to Typescript notation.
 
+## Standard model
+This model is the model submitted by the contract creation UI to the common adapter, and is the standard "interchange" format when communicating contracts between operators. It is not the model used internally by the UI to store the contract as its being created, and its not the model you get when "export" or "import"ing directly in the UI, that model is the "UI Model" below.
+
 ```
 class Contract {
 	version: "gsma-bwr-roaming-v1",
@@ -91,208 +94,7 @@ class Contract {
 }
 ```
 
-
-Example copy of UI model:
-```
-{
-	   "step":3,
-	   "partner":"TMUS",
-	   "generalInformation":{
-		  "name":"Contract Name",
-		  "type":"Normal",
-		  "startDate":"[native Date Wed Jan 01 2020 02:00:00 GMT+0200 (Israel Standard Time)]",
-		  "endDate":"[native Date Sat Aug 01 2020 03:00:00 GMT+0300 (Israel Daylight Time)]",
-		  "prolongationLength":12,
-		  "taxesIncluded":true,
-		  "authors":"Hello,Goodbye",
-		  "userData":{
-			 "currencyForAllDiscounts":"EUR",
-			 "tadigCodes":{
-				"codes":"ABC,DEF,GEH",
-				"includeContractParty":true
-			 }
-		  },
-		  "partnerData":{
-			 "currencyForAllDiscounts":"JPY",
-			 "tadigCodes":{
-				"codes":"HIJ,JLK,MNO",
-				"includeContractParty":true
-			 }
-		  }
-	   },
-	   "partnerData":{
-		  "signatures":[
-			 {
-				"id":"signature-0",
-				"name":"Person 2",
-				"role":"Role 2"
-			 }
-		  ],
-		  "discountModels":{
-			 "condition":{
-				"selectedConditionName":"Unconditional",
-				"selectedCondition":null
-			 },
-			 "serviceGroups":[
-				{
-				   "homeTadigs":[
-					  "MNO",
-					  "JLK"
-				   ],
-				   "visitorTadigs":[
-					  
-				   ],
-				   "chosenServices":[
-					  {
-						 "id":"service-0",
-						 "name":"NB-IoT",
-						 "rate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"12",
-							   "linearPrice":"412"
-							}
-						 ],
-						 "unit":"Minutes",
-						 "balancedRate":null,
-						 "unbalancedRate":null,
-						 "pricingModel":"Normal",
-						 "accessPricingModel":"Normal",
-						 "accessPricingUnit":"IMSI",
-						 "accessPricingRate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"13",
-							   "linearPrice":"15"
-							}
-						 ]
-					  }
-				   ]
-				}
-			 ]
-		  }
-	   },
-	   "userData":{
-		  "signatures":[
-			 {
-				"id":"signature-0",
-				"name":"Person 1",
-				"role":"Role 1"
-			 },
-			 {
-				"id":"signature-1",
-				"name":"What?",
-				"role":"Who?"
-			 }
-		  ],
-		  "discountModels":{
-			 "condition":{
-				"selectedConditionName":"Contract Revenue Commitment",
-				"selectedCondition":{
-				   "includingTaxes":true,
-				   "value":"15",
-				   "currency":"CURR"
-				}
-			 },
-			 "serviceGroups":[
-				{
-				   "homeTadigs":[
-					  "ABC",
-					  "DEF"
-				   ],
-				   "visitorTadigs":[
-					  
-				   ],
-				   "chosenServices":[
-					  {
-						 "id":"service-0",
-						 "name":"MOC Back Home",
-						 "rate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"16",
-							   "linearPrice":"30"
-							},
-							{
-							   "id":"tier-1",
-							   "name":null,
-							   "threshold":"1123",
-							   "fixedPrice":"12",
-							   "linearPrice":"124"
-							}
-						 ],
-						 "unit":"Minutes",
-						 "balancedRate":null,
-						 "unbalancedRate":null,
-						 "pricingModel":"Normal",
-						 "accessPricingModel":"Not Charged",
-						 "accessPricingUnit":null,
-						 "accessPricingRate":null
-					  },
-					  {
-						 "id":"service-1",
-						 "name":"SMS MO",
-						 "pricingModel":"Balanced/Unbalanced",
-						 "unit":"SMS",
-						 "balancedRate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"16",
-							   "linearPrice":"12"
-							}
-						 ],
-						 "unbalancedRate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"15",
-							   "linearPrice":"17"
-							}
-						 ],
-						 "accessPricingModel":"Not Charged"
-					  }
-				   ]
-				},
-				{
-				   "homeTadigs":[
-					  
-				   ],
-				   "visitorTadigs":[
-					  "MNO"
-				   ],
-				   "chosenServices":[
-					  {
-						 "id":"service-0",
-						 "name":"M2M",
-						 "rate":[
-							{
-							   "id":"tier-0",
-							   "threshold":0,
-							   "fixedPrice":"15",
-							   "linearPrice":"32"
-							}
-						 ],
-						 "unit":"DATA",
-						 "balancedRate":null,
-						 "unbalancedRate":null,
-						 "pricingModel":"Normal",
-						 "accessPricingModel":"Not Charged",
-						 "accessPricingUnit":null,
-						 "accessPricingRate":null
-					  }
-				   ]
-				}
-			 ]
-		  }
-	   }
-	}
-```
-
-Example model instance (Different data than the UI JSON above):
+Example model instance:
 ```
 {
    "body":{
@@ -508,3 +310,208 @@ Example model instance (Different data than the UI JSON above):
    }
 }
 ```
+
+
+## UI Model
+This model is used internally by the UI to store the contract as its being created, and is the model you get when "export" or "import"ing directly in the UI. It is is not the model submitted by the contract creation UI to the common adapter, and is not the standard "interchange" format when communicating contracts between operators. The standard model is available above.
+
+Example copy of UI model:
+```
+{
+	   "step":3,
+	   "partner":"TMUS",
+	   "generalInformation":{
+		  "name":"Contract Name",
+		  "type":"Normal",
+		  "startDate":"[native Date Wed Jan 01 2020 02:00:00 GMT+0200 (Israel Standard Time)]",
+		  "endDate":"[native Date Sat Aug 01 2020 03:00:00 GMT+0300 (Israel Daylight Time)]",
+		  "prolongationLength":12,
+		  "taxesIncluded":true,
+		  "authors":"Hello,Goodbye",
+		  "userData":{
+			 "currencyForAllDiscounts":"EUR",
+			 "tadigCodes":{
+				"codes":"ABC,DEF,GEH",
+				"includeContractParty":true
+			 }
+		  },
+		  "partnerData":{
+			 "currencyForAllDiscounts":"JPY",
+			 "tadigCodes":{
+				"codes":"HIJ,JLK,MNO",
+				"includeContractParty":true
+			 }
+		  }
+	   },
+	   "partnerData":{
+		  "signatures":[
+			 {
+				"id":"signature-0",
+				"name":"Person 2",
+				"role":"Role 2"
+			 }
+		  ],
+		  "discountModels":{
+			 "condition":{
+				"selectedConditionName":"Unconditional",
+				"selectedCondition":null
+			 },
+			 "serviceGroups":[
+				{
+				   "homeTadigs":[
+					  "MNO",
+					  "JLK"
+				   ],
+				   "visitorTadigs":[
+					  
+				   ],
+				   "chosenServices":[
+					  {
+						 "id":"service-0",
+						 "name":"NB-IoT",
+						 "rate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"12",
+							   "linearPrice":"412"
+							}
+						 ],
+						 "unit":"Minutes",
+						 "balancedRate":null,
+						 "unbalancedRate":null,
+						 "pricingModel":"Normal",
+						 "accessPricingModel":"Normal",
+						 "accessPricingUnit":"IMSI",
+						 "accessPricingRate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"13",
+							   "linearPrice":"15"
+							}
+						 ]
+					  }
+				   ]
+				}
+			 ]
+		  }
+	   },
+	   "userData":{
+		  "signatures":[
+			 {
+				"id":"signature-0",
+				"name":"Person 1",
+				"role":"Role 1"
+			 },
+			 {
+				"id":"signature-1",
+				"name":"What?",
+				"role":"Who?"
+			 }
+		  ],
+		  "discountModels":{
+			 "condition":{
+				"selectedConditionName":"Contract Revenue Commitment",
+				"selectedCondition":{
+				   "includingTaxes":true,
+				   "value":"15",
+				   "currency":"CURR"
+				}
+			 },
+			 "serviceGroups":[
+				{
+				   "homeTadigs":[
+					  "ABC",
+					  "DEF"
+				   ],
+				   "visitorTadigs":[
+					  
+				   ],
+				   "chosenServices":[
+					  {
+						 "id":"service-0",
+						 "name":"MOC Back Home",
+						 "rate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"16",
+							   "linearPrice":"30"
+							},
+							{
+							   "id":"tier-1",
+							   "name":null,
+							   "threshold":"1123",
+							   "fixedPrice":"12",
+							   "linearPrice":"124"
+							}
+						 ],
+						 "unit":"Minutes",
+						 "balancedRate":null,
+						 "unbalancedRate":null,
+						 "pricingModel":"Normal",
+						 "accessPricingModel":"Not Charged",
+						 "accessPricingUnit":null,
+						 "accessPricingRate":null
+					  },
+					  {
+						 "id":"service-1",
+						 "name":"SMS MO",
+						 "pricingModel":"Balanced/Unbalanced",
+						 "unit":"SMS",
+						 "balancedRate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"16",
+							   "linearPrice":"12"
+							}
+						 ],
+						 "unbalancedRate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"15",
+							   "linearPrice":"17"
+							}
+						 ],
+						 "accessPricingModel":"Not Charged"
+					  }
+				   ]
+				},
+				{
+				   "homeTadigs":[
+					  
+				   ],
+				   "visitorTadigs":[
+					  "MNO"
+				   ],
+				   "chosenServices":[
+					  {
+						 "id":"service-0",
+						 "name":"M2M",
+						 "rate":[
+							{
+							   "id":"tier-0",
+							   "threshold":0,
+							   "fixedPrice":"15",
+							   "linearPrice":"32"
+							}
+						 ],
+						 "unit":"DATA",
+						 "balancedRate":null,
+						 "unbalancedRate":null,
+						 "pricingModel":"Normal",
+						 "accessPricingModel":"Not Charged",
+						 "accessPricingUnit":null,
+						 "accessPricingRate":null
+					  }
+				   ]
+				}
+			 ]
+		  }
+	   }
+	}
+```
+
