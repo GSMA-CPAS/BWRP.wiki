@@ -11,7 +11,27 @@
 
 [[images/Document_Exchange_Option1.png]]
 
-## Option 2: Query chaincode on remote Peer
+## Option 2: Storing document in partner organization's implicit collection
+
+* Document details are exchanged by using HLF’s implicit collection feature
+  * No external solution needs to be maintained
+  * Feature is new (unforeseen issues may occur)
+* Entire document incl. signature is stored in side-db
+* Naïve solution: All business relationships are revealed
+* Salt values prevent producing equal hashes on the ledger
+* Using fake transactions:
+  * An external service queues transactions
+  * Service distributes sending valid and fake over a given timeframe
+  * Additional benefit: hides business relationships when only few ORGs participate
+  * Drawbacks:
+    * A self-developed external service needs to be maintained -> complexity is increased
+    * Achieving a distribution that does not allow to distinguish between real and fake transactions is difficult
+    * The feature is HLF-specific
+
+[[images/Document_Exchange_Option2.png]]
+
+
+## Option 3: Query chaincode on remote Peer
 
 * Document details are exchanged by querying a chaincode on another organization’s peer through a local client
     * No external solution needs to be maintained
@@ -20,26 +40,26 @@
 * Organizations need to configure a local DB in chaincode
 * No ledger interaction in the data exchange process (no tx, no endorsement, no orderer involved)
 * No additional Port required
-* More dependency on Hyperledger Fabric features (may change in the future)
+* The feature is HLF-specific
 
-[[images/Document_Exchange_Option2.png]]
+[[images/Document_Exchange_Option3.png]]
 
 ## Direct Comparison
 
-|                                                       | Store signature on ledger only                                                        | Query remote Peer                                                      |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Document detail storage location                      | Each organization maintains an independent DB                                         | Each organization maintains an independent DB                          |
-| Document stored at both orgs are equal                | Yes                                                                                   | Yes                                                                    |
-| Hash of Document stored on ledger                     | Potentially                                                                           | Potentially                                                            |
-| Document exchange                                     | Off-chain process using proven software modules                                       | Query chaincode of target organization’s peer. Chaincode stores in DB. |
-| Dependency on HLF-specific features                   | No                                                                                    | Yes                                                                    |
-| **Operations considerations**                             ||
-| Additional port required                                                              | Yes                                                                    | No |
-| Security audit required for additional software stack | Yes                                                                                   | No                                                                     |
-| Scalability                                           | High (may depend on operational limitations though, e.g. max. size for Rest-requests) | To be tested                                                           |
+|                                                       | Store signature on ledger only                                                        | Implicit Collection |Query remote Peer                                                      |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------- |--------------------- |--------------------------------------------------------------------- |
+| Document detail storage location                      | Each organization maintains an independent DB                                         | Side-DB of each organization’s HLF instance | Each organization maintains an independent DB                          |
+| Hash of Document stored on ledger                     | Potentially                                                                           | Yes | Potentially                                                            |
+| Document exchange                                     | Off-chain process using proven software modules                                       | Managed by HLF | Query chaincode of target organization’s peer. Chaincode stores in DB. |
+| Dependency on HLF-specific features                   | No                                                                                    | Yes | Yes                                                                    |
+| **Operations considerations**                             |||
+| Additional port required                                                              | Yes                                                                    | No | No |
+| Security audit required for additional software stack | Yes                                                                                   | No | No                                                                     |
+| Scalability                                           | High (may depend on operational limitations though, e.g. max. size for Rest-requests) | To be tested | To be tested                                                           |
 | **Privacy**                                               |
-| Stored data on ledger                                                                 | Only signature shared on ledger, signer may be visible                 | Hash or signature<br> |
-| Document exchange                                     | No visibility to third parties                                                        | No visibility to third parties                                         |
-| Transaction creation                                  | Potential timing issue – Potential counter measure: Fake transactions                 | Potential timing issue – Potential counter measure: Fake transactions  |
+| Stored data on ledger                                                                 | Potentially hash and signature                | Hash and potenitally signature | Hash and potenitally signature<br> |
+| Document exchange                                     | No visibility to third parties                                                        | Endorser of implicit collection is visible; third parties may discover business relations – Potential counter measure: Fake transactions | No visibility to third parties                                         |
+| Transaction creation                                  | Potential timing issue – Potential counter measure: Fake transactions                 | Potential timing issue – Potential counter measure: Fake transactions | Potential timing issue – Potential counter measure: Fake transactions  |
 
-Based on the advantages provided by using HLF for sharing documents, especially with regards to maintainability, the second solution was selected to proceed with.
+Based on the advantages provided by using HLF for sharing documents, especially with regards to maintainability, the third solution was selected to proceed with.
+While option two requires more maintenance, option two reveals business realtions, which is to be avoided.
