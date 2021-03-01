@@ -3,285 +3,363 @@
 The Calculation Engine module provides an API to request calculation of a discount agreements for given usage data.
 The result is the deal value that can be used for settlements
 
-POST http://<ip address>:8080/calculate
+POST http://localhost:XXXX/calculate (please replace localhost and XXXX port accordingly, the engine listens to port 8080 internally)
 
 ### API request body
 The API requires discount agreement information and usage data
 
 Example:
 ```
-{   
-  "discounts":{
-    "HOME":{
-      "serviceGroups":[
-      {
-        "homeTadigs":["HOR1"],
-        "visitorTadigs":["HOR2"],
-        "services":[
-        {
-          "service" : "SMSMO",
-          "usagePricing": 
-          {
-            "ratingPlan": {
-              "rate": {
-                "thresholds": [
-                {
-                  "start": 0,
-                  "linearPrice":5
-                },
-                {
-                  "start": 1500,
-                  "linearPrice":3
-                }]
-              }
-            }
-          }
-        },
-        {
-          "service" : "MOC",
-          "usagePricing": {
-            "ratingPlan": {
-              "rate": {
-                "thresholds": [
-                {
-                  "start": 0,
-                  "fixedPrice":1500
-                }]
-              }
-            }
-          }
-        },
-        {
-          "service" : "VOLTE",
-          "usagePricing": 
-          {
-            "ratingPlan": 
+{
+   "discounts":{
+      "DTAG":{
+         "condition":{
+            "kind":"Unconditional"
+         },
+         "serviceGroups":[
             {
-              "balancedRate": 
-              {
-                "value": 10
-              },
-              "unbalancedRate": {
-                "value": 20
-              }
+               "homeTadigs":[
+                  "AAZOR",
+                  "GRCPF"
+               ],
+               "visitorTadigs":[
+                  "AAZVF",
+                  "AAZTD"
+               ],
+               "services":[
+                  {
+                     "service":"SMSMO",
+                     "includedInCommitment":true,
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"5"
+                                 },
+                                 {
+                                    "start":"1500",
+                                    "linearPrice":"3"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"MOC",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "fixedPrice":"1500"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"VOLTE",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "balancedRate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"15"
+                                 }
+                              ]
+                           },
+                           "unbalancedRate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"20",
+                                    "fixedPrice":"1000"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"MOC EU",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"12"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  }
+               ]
             }
-          }
-        },
-        {
-          "service" : "MOC EU",
-          "usagePricing": {
-            "ratingPlan": {
-              "rate": {
-                "linearPrice": 12
-              }
+         ]
+      },
+      "TMUS":{
+         "condition":{
+            "kind":"Unconditional"
+         },
+         "serviceGroups":[
+            {
+               "homeTadigs":[
+                  "AAZVF",
+                  "AAZTD"
+               ],
+               "visitorTadigs":[
+                  "AAZOR",
+                  "GRCPF"
+               ],
+               "services":[
+                  {
+                     "service":"SMSMO",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "fixedPrice":"5000"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"MOC",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "fixedPrice":"3000"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"VOLTE",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "balancedRate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"15"
+                                 }
+                              ]
+                           },
+                           "unbalancedRate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"20.5",
+                                    "fixedPrice":"1000"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  },
+                  {
+                     "service":"MOC EU",
+                     "usagePricing":{
+                        "ratingPlan":{
+                           "rate":{
+                              "thresholds":[
+                                 {
+                                    "start":"0",
+                                    "linearPrice":"15"
+                                 }
+                              ]
+                           }
+                        }
+                     }
+                  }
+               ]
             }
-          }
-        }]
-      }]
-    },
-    "VISITOR": {
-      "serviceGroups":[
+         ]
+      }
+   },
+   "usage":[
       {
-       "homeTadigs":["HOR2"],
-       "visitorTadigs":["HOR1"],
-       "services":[
-       { 
-         "service" : "SMSMO",
-         "usagePricing": {
-           "ratingPlan": {
-             "rate": {
-               "thresholds": [
-               {
-                "start": 0,
-                "fixedPrice":5000
-               }]
-             }
-           }
-         }
-       },
-       {
-         "service" : "MOC",
-         "usagePricing": {
-           "ratingPlan": {
-             "rate": {
-               "thresholds": [
-               {
-                 "start": 0,
-                 "fixedPrice":3000
-               }]
-             }
-           }
-         }
-       },
-       {
-         "service" : "VOLTE",
-         "usagePricing": {
-           "ratingPlan": {
-             "balancedRate": {
-               "value": 10
-             },
-             "unbalancedRate": {
-               "value": 20
-             }
-           }
-         }
-       },
-       {
-         "service" : "MOC EU",
-         "usagePricing": {
-           "ratingPlan": {
-             "rate": {
-               "linearPrice": 15
-             }
-           }
-         }
-       }]
-     }]
-   }
-  },
-  "usage":[
-  {
-    "service": "SMSMO", 
-    "volume": 3000,
-    "charge": 1007,
-    "homeTadig": "HOR1",
-    "visitorTadig": "HOR2"
-   },
-   {
-     "service": "MOC", 
-     "volume": 2000,
-     "charge": 1005,
-     "homeTadig": "HOR2",
-     "visitorTadig": "HOR1" 
-   },
-   {
-     "service": "MOC",
-     "volume": 5000, 
-     "charge": 3003,
-     "homeTadig": "HOR1",
-     "visitorTadig": "HOR2"
-   },
-   {
-     "service": "VOLTE",
-     "volume": 3000,
-     "charge": 1000,
-     "homeTadig": "HOR1",
-     "visitorTadig": "HOR2"
-   },
-   {
-     "service": "VOLTE",
-     "volume": 2000,
-     "charge": 800,
-     "homeTadig": "HOR2",
-     "visitorTadig": "HOR1"
-   },
-   {
-     "service": "MOC EU",
-     "volume": 6000,
-     "charge": 800,
-     "homeTadig": "HOR1",
-     "visitorTadig": "HOR2"
-   },
-   {
-     "service": "MOC EU",
-     "volume": 4000,
-     "charge": 800,
-     "homeTadig": "HOR2",
-     "visitorTadig": "HOR1"
-   }]
+         "service":"SMSMO",
+         "usage":"3000.5",
+         "charges":"1007",
+         "homeTadig":"AAZVF",
+         "visitorTadig":"AAZOR"
+      },
+      {
+         "service":"SMSMO",
+         "usage":"3000",
+         "charges":"1007",
+         "homeTadig":"GRCPF",
+         "visitorTadig":"AAZTD"
+      },
+      {
+         "service":"MOC",
+         "usage":"2000",
+         "charges":"1005",
+         "homeTadig":"AAZTD",
+         "visitorTadig":"AAZOR"
+      },
+      {
+         "service":"MOC",
+         "usage":"5000",
+         "charges":"3003",
+         "homeTadig":"AAZOR",
+         "visitorTadig":"AAZVF"
+      },
+      {
+         "service":"VOLTE",
+         "usage":"3000",
+         "charges":"1000",
+         "homeTadig":"GRCPF",
+         "visitorTadig":"HOR2"
+      },
+      {
+         "service":"VOLTE",
+         "usage":"2000",
+         "charges":"800",
+         "homeTadig":"AAZVF",
+         "visitorTadig":"GRCPF"
+      },
+      {
+         "service":"MOC EU",
+         "usage":"6000",
+         "charges":"800",
+         "homeTadig":"GRCPF",
+         "visitorTadig":"AAZVF"
+      },
+      {
+         "service":"MOC EU",
+         "usage":"4000",
+         "charges":"800",
+         "homeTadig":"AAZTD",
+         "visitorTadig":"AAZOR"
+      }
+   ]
 }
 ```
 ### API response
-
+```
 {
     "intermediateResults": [
         {
             "service": "SMSMO",
             "homeTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
             "visitorTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
-            "dealValue": 12000
+            "dealValue": "12000"
         },
         {
             "service": "MOC",
             "homeTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
             "visitorTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
-            "dealValue": 1500
+            "dealValue": "1500"
         },
         {
             "service": "VOLTE",
             "homeTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
             "visitorTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
-            "dealValue": 40000
+            "dealValue": "0"
         },
         {
             "service": "MOC EU",
             "homeTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
             "visitorTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
-            "dealValue": 72000
+            "dealValue": "72000"
         },
         {
             "service": "SMSMO",
             "homeTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
             "visitorTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
-            "dealValue": 0
+            "dealValue": "5000"
         },
         {
             "service": "MOC",
             "homeTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
             "visitorTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
-            "dealValue": 3000
+            "dealValue": "3000"
         },
         {
             "service": "VOLTE",
             "homeTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
             "visitorTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
-            "dealValue": 20000
+            "dealValue": "42000"
         },
         {
             "service": "MOC EU",
             "homeTadigs": [
-                "HOR2"
+                "AAZVF",
+                "AAZTD"
             ],
             "visitorTadigs": [
-                "HOR1"
+                "AAZOR",
+                "GRCPF"
             ],
-            "dealValue": 60000
+            "dealValue": "60000"
         }
     ]
 }
-
+```
 
 ## Engine
-The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the total deal value and
-also returns the intermediate results of every service.
+The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the deal value of every service.
 
 The following picture is a general overview of the calculation engine.
 
