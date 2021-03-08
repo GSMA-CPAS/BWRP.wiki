@@ -1,9 +1,17 @@
 # Calculation Engine
+
+## General
+The calculation module consists of APIs and a engine package.  
+Conversion takes place from the API model to the engine model.  
+
 ## API
 The Calculation Engine module provides an API to request calculation of a discount agreements for given usage data.
 The result is the deal value that can be used for settlements
 
-POST http://localhost:XXXX/calculate (please replace localhost and XXXX port accordingly, the engine listens to port 8080 internally)
+POST http://localhost:XXXX/calculate (please replace localhost and XXXX port accordingly, the engine listens to port 8080 internally)  
+
+There is also an API to get the status information of the Calculation engine module, providing the version and md5hash of the executable
+GET http://localhost:XXXX/status
 
 ### API request body
 The API requires discount agreement information and usage data
@@ -358,12 +366,15 @@ Example:
 }
 ```
 
+## Conversion
+The API body is converted to the Engine contract model, usage data is aggregated by service and homeTadig/visitorTadig set.  
+
 ## Engine
 The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the deal value of every service.
 
 The following picture is a general overview of the calculation engine.
 
-[[images/CalculationEngine.png]]
+[[https://github.com/GSMA-CPAS/BWRP-calculation-service/blob/main/pkg/engine/BWRP-calc-engine-diagram.png]]
 
 
 
