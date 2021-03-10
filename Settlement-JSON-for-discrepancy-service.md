@@ -129,6 +129,6 @@ Settlement Example:
 	}
 }
 ```
-```mspOwner``` – defines perspective i.e. the MSP for which a settlement was created
+```mspOwner``` – defines perspective i.e. the MSP for which a settlement was created  
 ```context``` – defines context: home/partner
 
