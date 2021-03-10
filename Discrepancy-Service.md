@@ -134,7 +134,7 @@ Settlement Example:
 NOTICE: ```mspOwner``` & ```context``` were moved from the header to the body. These informations are specific to the discrepancy calculation logic and the header shall be more generic.
 
 
-Usage Example:
+### Usage Example:
 
 Please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
 
