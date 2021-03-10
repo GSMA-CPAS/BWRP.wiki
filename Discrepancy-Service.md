@@ -16,7 +16,7 @@ GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettleme
 ### API request body
 The API requires usage data or settlement data. In both cases home and partner JSON documents must be sent.
 
-Settlement Example:
+**Settlement Example:**
 
 ```
 {
@@ -134,7 +134,7 @@ Settlement Example:
 NOTICE: ```mspOwner``` & ```context``` were moved from the header to the body. These informations are specific to the discrepancy calculation logic and the header shall be more generic.
 
 
-### Usage Example:
+**Usage Example:**
 
 Please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
 
