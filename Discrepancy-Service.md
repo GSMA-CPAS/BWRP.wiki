@@ -131,4 +131,4 @@ Settlement Example:
 ```mspOwner``` – defines perspective i.e. the MSP for which a settlement was created  
 ```context``` – defines context: home/partner
 
-NOTICE: ```mspOwner``` & ```context``` were moved from the header to the body. These informations are specific to the discrepancy calculation logic.
+NOTICE: ```mspOwner``` & ```context``` were moved from the header to the body. These informations are specific to the discrepancy calculation logic and the header shall be more generic.
