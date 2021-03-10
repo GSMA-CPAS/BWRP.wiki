@@ -29,6 +29,6 @@ Detailed instructions for running and configuring components can be found in the
 * [Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
 
 ## Discrepancy Service
-* [Settlement Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service)
+* [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service)
 
 
