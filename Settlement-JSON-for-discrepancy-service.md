@@ -8,7 +8,7 @@ In order to return required calculations it must be provided with two usages or 
 The Discrepancy Service provides an API to request discrepancy calculation based on provided usages or settlements.
 The result is the discrepancy report which can be directly used by settlement related UI.
 
-GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}
+GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId} 
 GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}
 
 (please replace localhost and XXXX port accordingly)  
