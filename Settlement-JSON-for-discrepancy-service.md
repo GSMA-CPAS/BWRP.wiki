@@ -5,10 +5,10 @@
 		"type": "settlement",
 	},
 	"body": {
-		"fromdate": "",
-		"todate": "",
 		"mspOwner": "DTAG"
 		"context": "home"
+		"fromdate": "",
+		"todate": "",
 		"inbound": {
 			"currency": "EUR",
 			"services": {
