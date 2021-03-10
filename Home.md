@@ -28,5 +28,3 @@ Detailed instructions for running and configuring components can be found in the
 ## Settlement Calculation
 * [Calculation Engine](https://github.com/GSMA-CPAS/BWRP/wiki/Calculation-Engine)
 
-## Settlement JSON for discrepancy service
-* [Settlement JSON](https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-JSON-for-discrepancy-service)
