@@ -2,7 +2,7 @@
 
 This document explains the structure of Settlement JSON document which is to be used in BWR.
 
-It is assumed that MSP initiating the settlement is considered as &quot;fromMSP&quot; or &quot;senderMSP&quot;, whereas the partner MSP with whom settlement is to be made is considered as &quot;toMSP&quot; or &quot;receiverMSP&quot;.
+It is assumed that Settlement is made between 2 partnering MSPs with respect to the Contract Terms (discount model) signed between them and further as per the Usage done by their respective subscriber.
 
 # Header Format
 
@@ -10,100 +10,85 @@ Following parameters are included in the document header –
 
 1. **Version (&quot;version&quot;)**: Document version, any change in the document will cause change in the version.
 2. **Type (&quot;type&quot;)**: Described the type of the document. E.g., &quot;contract&quot;, &quot;usage&quot;, &quot;settlement&quot;, etc.
-3. **DocumentId (&quot;documentId&quot;)**: Unique document ID assigned the Blockchain&#39;s offchain Adapter.
-4. **ContractId (&quot;contractId&quot;)**: Any &quot;usage&quot; or &quot;settlement&quot; document will be associated to a specific contact. Thus, this attribute&#39;s value describes the &quot;documentID&quot; of the Contract document.
-5. **Usage document Reference ID (&quot;usageRefer&quot;)**: It&#39;s an array of all the Usage document&#39;s &quot;documentId&quot; for which settlement is to be made. It can have multiple values, as there can multiple usage documents based on daily or monthly basis. This attribute is mandatory for settlement document.
-6. **From MSP (&quot;fromMSP&quot;)**: Information of the sender MSP generating the Settlement process
-7. **To MSP (&quot;toMSP&quot;)**: Information of the target MSP to with which Settlement is to be made.
-8. **Creation Date (&quot;creationDate&quot;)**: Timestamp at which the settlement process is initiated or the timestamp of the original settlement document creation.
-9. **Last modification date (&quot;lastModificationDate&quot;)**: Timestamp of the latest settlement document creation. It can happen that there can be multiple copies of the document, which are edited one after the other before finalizing the settlement.
+3. **MSPs (&quot;msps&quot;):** Partner MSPs JSON block containing the Minimum signature required to sign the document.
+4. **State (&quot;state&quot;):** State of the Settlement document (e.g., APPROVED/ NOT APPROVED) as per the settlement JSON exchanged between the MSPs.
 
 | **Block** | **Value Type** | **Mandatory/Optional** | **Remarks** |
 | --- | --- | --- | --- |
-| Header | JSON Block | M |
- |
 | Version | String | M |
  |
 | Type | String | M |
  |
-| Document ID | String | M |
+| MSPs | JSON Block | M |
  |
-| Contract ID | String | M | Not mandatory for Contract document |
-| Usage Refer | JSON Array | M | Mandatory for settlement document |
-| From MSP | JSON Block | M |
- |
-| To MSP | JSON Block | M |
- |
-| Creation Date | TimeStamp | M |
- |
-| Last Modification Date | TimeStamp | M |
- |
+| State | String | O | State of the Settlement JSON when exchanged between MSPs |
 
-## MSP Attribute
+## MSP JSON Block
 
-Format of the &quot;fromMSP&quot; and &quot;toMSP&quot; JSON attribute:
+Format of the &quot;MSP&quot; attribute:
 
-1. **MSP ID (&quot;mspId&quot;)**: TADIG code of the &quot;sender&quot; MSP initiating the Settlement process.
-2. **Minimum Signatures (&quot;minSignatures&quot;)**: Integer value defining the minimum number of signatories required to sign the document to provide the final approval. This value comes from the settlement policy of any operator.
-3. **Signatories (&quot;signatories&quot;)**: Array of the values containing the authorized signatories involved in signing the document.
-4. **State (&quot;state&quot;)**: State of the document if it has been &quot;APPROVED&quot; or &quot;NOT APPROVED&quot; by the authorized signatory. A document is not considered as finalized or account settled till document is approved by both the MSPs full filling the minimum criteria of authorizing signatories.
+1. **MSP Name** : Name of the Partnering MSP containing the minimum number of signatures required to sign the document.
 
 | **Block** | **Value Type** | **Mandatory/Optional** | **Remarks** |
 | --- | --- | --- | --- |
-| MSP ID | String | M |
+| MSP Name | JSON Block | M |
  |
-| Minimum Signatures | Number | O | As per MSP&#39;s policy, minimum signatures required can be defined |
-| Signatories | JSON Block | M |
- |
-| State | String | M | APPROVED/ NOT APPROVED |
-
-## Signatories Attribute
-
-Format of the &quot;signatories&quot; JSON attribute:
-
-1. **ID (&quot;id&quot;)**: ID of the authorized signatory as per the ABAC format JSON string.
-2. **Name (&quot;name&quot;)**: Name of the authorized signatory. This textual parameter is for human consumption only.
-3. **Role (&quot;role&quot;)**: Role of the authorized signatory as per the ABAC format JSON string.
-4. **Signed At (&quot;signedAt&quot;)**: Timestamp at which authorized signatory has signed the document.
-
-| **Block** | **Value Type** | **Mandatory/Optional** | **Remarks** |
-| --- | --- | --- | --- |
-| ID | String | M | User ID as per ABAC attribute |
-| Name | String | O |
- |
-| Role / designation | String | M | As per ABAC attribute string |
-| Signed At | TimeStamp | M |
- |
+| Minimum Signatures | Number | M | As per MSP&#39;s policy, minimum signatures required can be defined |
 
 # Body Format
 
-Body of the &quot;settlement&quot; document will contain the array of settlement amount (per service) with respect to TADIG codes from &quot;fromMSP&quot; and &quot;toMSP&quot;.
+Body of the &quot;settlement&quot; document will contain the single block of settlement amount (per service) with respect to all the TADIG codes of partnering MSPs, including all their respective TAGID codes.
 
-Following parameters are added in settlement blocks
+Following parameters are added in settlement blocks.
 
-1. **From TADIG Code (&quot;from&quot;)**: TADIG Code of the visited MSP &quot;fromMSP&quot; from which settlement is initiated.
-2. **To TADIG Code (&quot;to&quot;)**: TADIG Code of the home MSP &quot;toMSP&quot; for which settlement is initiated.
-3. **From Date (&quot;fromDate&quot;)**: Start timestamp of the period for which settlement is to be done.
-4. **To Date (&quot;toDate&quot;)**: End timestamp of the period for which settlement is to be done.
-5. **Tax (&quot;tax&quot;)**: JSON block containing information about the Tax applied for specific settlement block with respect to &quot;from&quot; and &quot;to&quot; TADIG Code.
-6. **Services (&quot;services&quot;)**: JSON block containing information regarding various services and their respective revenues.
+1. **From Date (&quot;fromDate&quot;)**: Start timestamp of the period for which settlement is to be done.
+2. **To Date (&quot;toDate&quot;)**: End timestamp of the period for which settlement is to be done.
+3. **Calculation Engine Version (&quot;ceVersion&quot;)**: Calculation engine version used to generate the Inbound and Outbound charges.
+4. **Inbound Revenue (&quot;inBound&quot;)**: JSON block containing information about the inbound Revenue from the respective partner over various services and sub-services.
+5. **OutBound Charges (&quot;outBound&quot;)**: JSON block containing information about the outbound charges need to be paid to respective partner over various services and sub-services.
 
-## Services
+| **Block** | **Value Type** | **Mandatory/Optional** | **Remarks** |
+| --- | --- | --- | --- |
+| From Date | TimeStamp | M | Date from Which settlement period starts |
+| To Date | TimeStamp | M | Date to which settlement period ends |
+| Calculation Engine Version | String | M |
+ |
+| InBound Revenue | JSON Block | M |
+ |
+| OutBound Charges | JSON Block | M |
+ |
 
-Various services and their respective revenue details are defined under &quot;services&quot; attribute value. Service are segregated based on &quot;bearer&quot;.
+## Revenue / Charges
+
+This JSON blocks categorizes the revenue to be received and charges to be paid for the various services and sub-services used by the subscribers of the partner network in VPLMN.
+
+&quot;Revenue&quot; is the amount which is to be received on behalf of the services and sub-services used by Inbound subscribers from partner network, whereas &quot;charges&quot; is the amount which is to be paid on behalf of outbound subscribers roaming in partner network.
+
+Following parameters are present in &quot;inbound/outBound&quot; JSON blocks.
+
+1. **Tax (&quot;tax&quot;)**: Assuming tax is levied between the 2 operators based on tax regime in their respective countries and over and above all the services combined.
+2. **Currency (&quot;currency&quot;)**: Since settlement report mentions the monetary transactions, hence currency is also included in settlement report JSON.
+3. **Services (&quot;services&quot;)**: JSON block containing information regarding various services and their respective revenues.
+
+##
+
+## Services / Sub-Services
+
+Various services and their respective revenue details are defined under &quot;services&quot; attribute value. Services are segregated based on &quot;bearer&quot;.
 
 1. Voice (&quot;voice&quot;)
   1. MOC (&quot;MOC&quot;)
     1. Local (&quot;local&quot;)
     2. Back Home (&quot;backHome&quot;)
     3. International (&quot;international&quot;)
-    4. European Union (&quot;EU&quot;)
-    5. European Economic Area (&quot;EEA&quot;)
-    6. Rest of World (&quot;ROW&quot;)
-    7. Premium (&quot;premium&quot;)
-    8. Satellite (&quot;satellite&quot;)
-    9. Video Telephony (&quot;ViTEL&quot;)
-    10. Special Destinations
+    4. Rest of World (&quot;ROW&quot;)
+    5. Premium (&quot;premium&quot;)
+    6. Satellite (&quot;satellite&quot;)
+    7. Video Telephony (&quot;ViTEL&quot;)
+    8. Zones (&quot;zones&quot;)
+      1. European Union (&quot;EU&quot;)
+      2. European Economic Area (&quot;EEA&quot;)
+      3. …
   2. MTC (&quot;MTC&quot;)
 2. SMS (&quot;SMS&quot;)
   1. MO (&quot;MO&quot;)
@@ -111,41 +96,17 @@ Various services and their respective revenue details are defined under &quot;se
 3. Data (&quot;data&quot;)
   1. GPRS (&quot;GPRS&quot;)
   2. M2M (&quot;M2M&quot;)
-  3. M-IoT (&quot;M-IoT&quot;)
-    1. NB (&quot;NB&quot;)
-    2. LTE-M (&quot;LTE-M&quot;)
-  4. IMS (&quot;IMS&quot;)
-    1. VoLTE (&quot;VoLTE&quot;)
-    2. ViLTE (&quot;ViLTE&quot;)
-    3. Signalling (&quot;signalling&quot;)
+  3. NB (&quot;NB-IOT&quot;)
+  4. LTE-M (&quot;LTE-M&quot;)
+  5. VoLTE (&quot;VoLTE&quot;)
+  6. ViLTE (&quot;ViLTE&quot;)
+  7. Signalling (&quot;signalling&quot;)
 
-## Sub-services
+Each service or sub-service value contains the amount as Revenue (to be received) or charged (to be paid) from the partner network depending upon the &quot;inBound&quot; or &quot;outBound&quot; block under which they are mentioned.
 
-Every service or its sub-service is further defined as per below JSON format.
+Zones (&quot;zones&quot;) under MOC are defined as JSON array to accommodate more than one zones defined under special rates.
 
-1. **Inward revenue (&quot;in&quot;)**: Revenue which is to be charged from &quot;toMSP&quot; TADIG code, by the &quot;fromMSP&quot; TADIG code.
-2. **Outward revenuw (&quot;out&quot;)**: Revenue which is to be charged by &quot;fromMSP&quot; TADIG code, from the &quot;fromMSP&quot; TADIG code.
-3. **Adjusted Value (&quot;adjusted&quot;)**: – Difference between revenue which is to be charged from &quot;toMSP&quot; by &quot;fromMSP&quot; with respect to given TADIG Codes per service or at sub-service level.
-
-## Zones
-
-Special destinations are categorized as zones which are considered by both the MSPs and referred in contract, along with their respective charging details. For example, calls to China, India, Pakistan can be considered in Zone 1 with name as &quot;South Asia&quot;.
-
-There can be multiple zones with their respective countries and separate charging details.
-
-### Inzones Format
-
-InZones JSON block will have below format –
-
-1. **Name of the zone (&quot;name&quot;)**: Name of the zone
-2. **Inward Revenue (&quot;value&quot;)**: Amount to be charged for zone.
-
-### OutZones Format
-
-Similarly, OutZones JSON block will have below format –
-
-1. **Name of the zone (&quot;name&quot;):** Name of the zone.
-2. **Outward Revenue (&quot;value&quot;):** Amount to be given for zone.
+Sub-services under &quot;data&quot; services are defined as JSON array to accommodate more than one sub-service in case any new addition to the list is made.
 
 # Sample JSON
 
@@ -155,111 +116,45 @@ Similarly, OutZones JSON block will have below format –
 
 &quot;version&quot;: &quot;1.0&quot;,
 
-&quot;type&quot;: &quot;settlement&quot;,
+&quot;type&quot;: &quot;contract&quot;,
 
-&quot;documentId&quot;: &quot;4iguho8d3a74c66fad90ec230a7a35342e24df459040d7c6880asldjcnasbod0&quot;,
+&quot;msps&quot;: {
 
-&quot;contractId&quot;: &quot;a289739e86y87tuiyec230a7a35342e24df459040d7c68800d63826a753b043e&quot;,
+&quot;DTAG&quot;: {
 
-&quot;usageRefer&quot;: [
-
-&quot;ahalsdaiwepqr6y87t230a7a35342e24df459040d7c68800d63826a753b043e&quot;,
-
-&quot;tfqdyt2641e25r6y87t230a7a35342e24df459040d7c68800d1837douahcia3e&quot;
-
-],
-
-&quot;fromMsp&quot;: {
-
-&quot;mspId&quot;: &quot;DTAG&quot;,
-
-&quot;minSignatures&quot;: 2,
-
-&quot;signatories&quot;: [{
-
-&quot;id&quot;: &quot;89&quot;,
-
-&quot;name&quot;: &quot;Bob&quot;,
-
-&quot;role&quot;: &quot;AsstManager&quot;,
-
-&quot;signedAt&quot;: &quot;2020-12-09T10:38:11.008Z&quot;
+&quot;minSignatures&quot;: 2
 
 },
 
-{
+&quot;TMUS&quot;: {
 
-&quot;id&quot;: &quot;12&quot;,
-
-&quot;name&quot;: &quot;Alice&quot;,
-
-&quot;role&quot;: &quot;Manager&quot;,
-
-&quot;signedAt&quot;: &quot;2020-12-13T13:48:11.108Z&quot;
+&quot;minSignatures&quot;: 2
 
 }
 
-],
+},
 
-&quot;state&quot;: &quot;APPROVED&quot;
+&quot;state&quot;: &quot;NOT APPROVED&quot;,
 
 },
 
-&quot;toMsp&quot;: {
-
-&quot;mspId&quot;: &quot;TMUS&quot;,
-
-&quot;signatories&quot;: [{
-
-&quot;id&quot;: &quot;34&quot;,
-
-&quot;name&quot;: &quot;Mark&quot;,
-
-&quot;role&quot;: &quot;AsstManager&quot;,
-
-&quot;signedAt&quot;: &quot;2020-12-12T09:26:11.008Z&quot;
-
-},
-
-{
-
-&quot;id&quot;: &quot;56&quot;,
-
-&quot;name&quot;: &quot;Kong&quot;,
-
-&quot;role&quot;: &quot;Manager&quot;,
-
-&quot;signedAt&quot;: &quot;2020-12-15T15:48:11.108Z&quot;
-
-}
-
-],
-
-&quot;state&quot;: &quot;NOT APPROVED&quot;
-
-},
-
-&quot;creationDate&quot;: &quot;2020-12-09T09:48:58.833Z&quot;,
-
-&quot;lastModificationDate&quot;: &quot;2020-12-15T15:48:11.008Z&quot;
-
-},
-
-&quot;body&quot;: [{
-
-&quot;from&quot;: &quot;ABCDE&quot;,
-
-&quot;to&quot;: &quot;IOUYQ&quot;,
+&quot;body&quot;: {
 
 &quot;fromdate&quot;: &quot;&quot;,
 
 &quot;todate&quot;: &quot;&quot;,
 
+&quot;ceVersion&quot;: &quot;0.3&quot;,
+
+&quot;Inbound&quot;: {
+
 &quot;tax&quot;: {
 
-&quot;rate&quot;: 456
+&quot;rate&quot;: 4
 
 },
+
+&quot;currency&quot;: &quot;EUR&quot;,
 
 &quot;services&quot;: {
 
@@ -267,224 +162,230 @@ Similarly, OutZones JSON block will have below format –
 
 &quot;MOC&quot;: {
 
-&quot;local&quot;: {
+&quot;local&quot;: 8192.25,
 
-&quot;in&quot;: 8192.25,
+&quot;backHome&quot;: 278.56,
 
-&quot;out&quot;: 8309.07
+&quot;international&quot;: 897.14,
 
-},
+&quot;premium&quot;: 92.78,
 
-&quot;backHome&quot;: {
+&quot;ROW&quot;: 34.11,
 
-&quot;in&quot;: 278.56,
+&quot;zones&quot;: [{
 
-&quot;out&quot;: 83.00
+&quot;name&quot;: &quot;EU&quot;,
 
-},
-
-&quot;premium&quot;: {
-
-&quot;in&quot;: 92.78,
-
-&quot;out&quot;: 309.00
-
-},
-
-&quot;EU&quot;: {
-
-&quot;in&quot;: 4.11,
-
-&quot;out&quot;: 1.02
-
-},
-
-&quot;EEA&quot;: {
-
-&quot;in&quot;: 6.34,
-
-&quot;out&quot;: 3.02
-
-},
-
-&quot;ROW&quot;: {
-
-&quot;in&quot;: 34.11,
-
-&quot;out&quot;: 0.00
-
-},
-
-&quot;inzones&quot;: [{
-
-&quot;name&quot;: &quot;NorthAfrica&quot;,
-
-&quot;value&quot;: 67.00
+&quot;value&quot;: 4.11
 
 },
 
 {
 
-&quot;name&quot;: &quot;Asia&quot;,
+&quot;name&quot;: &quot;EEA&quot;,
 
-&quot;value&quot;: 84.02
+&quot;value&quot;: 6.34
 
 }
 
-],
-
-&quot;outzones&quot;: [{
-
-&quot;name&quot;: &quot;NorthAmerica&quot;,
-
-&quot;value&quot;: 12.48
+]
 
 },
 
-{
-
-&quot;name&quot;: &quot;SouthAmerica&quot;,
-
-&quot;value&quot;: 3.63
-
-}
-
-],
-
-&quot;adjusted&quot;: 37.95
-
-},
-
-&quot;MTC&quot;: {
-
-&quot;in&quot;: 2918.56,
-
-&quot;out&quot;: 89.49,
-
-&quot;adjusted&quot;: 2829.07
-
-}
+&quot;MTC&quot;: 2918.56
 
 },
 
 &quot;SMS&quot;: {
 
-&quot;MO&quot;: {
+&quot;MO&quot;: 254.67,
 
-&quot;in&quot;: 254.67,
-
-&quot;out&quot;: 342.09,
-
-&quot;adjusted&quot;: -87.42
+&quot;MT&quot;: 0.00
 
 },
 
-&quot;MT&quot;: {
+&quot;data&quot;: [{
 
-&quot;in&quot;: 0.00,
+&quot;name&quot;: &quot;GPRS&quot;,
 
-&quot;out&quot;: 0.00,
-
-&quot;adjusted&quot;: 0.00
-
-}
-
-},
-
-&quot;data&quot;: {
-
-&quot;GPRS&quot;: {
-
-&quot;in&quot;: 967.00,
-
-&quot;out&quot;: 534.67,
-
-&quot;adjusted&quot;: 432.33
-
-},
-
-&quot;M2M&quot;: {
-
-&quot;in&quot;: 0.00,
-
-&quot;out&quot;: 2.11,
-
-&quot;adjusted&quot;: -2.11
-
-},
-
-&quot;M-IoT&quot;: {
-
-&quot;NB&quot;: {
-
-&quot;in&quot;: 5.65,
-
-&quot;out&quot;: 0.0
-
-},
-
-&quot;LTE-M&quot;: {
-
-&quot;in&quot;: 4.23,
-
-&quot;out&quot;: 0.0
-
-},
-
-&quot;adjusted&quot;: 9.88
-
-},
-
-&quot;IMS&quot;: {
-
-&quot;VoLTE&quot;: {
-
-&quot;in&quot;: 7834.98,
-
-&quot;out&quot;: 1243.67
-
-},
-
-&quot;ViLTE&quot;: {
-
-&quot;in&quot;: 4.34,
-
-&quot;out&quot;: 2.65
-
-},
-
-&quot;signalling&quot;: {
-
-&quot;in&quot;: 0.00,
-
-&quot;out&quot;: 0.00
-
-},
-
-&quot;adjusted&quot;: 6593.00
-
-}
-
-}
-
-}
+&quot;value&quot;: 967.00
 
 },
 
 {
 
-&quot;from&quot;: &quot;ABCDE&quot;,
+&quot;name&quot;: &quot;M2M&quot;,
 
-&quot;to&quot;: &quot;IOUYQ&quot;,
+&quot;value&quot;: 0.00
 
-&quot;fromdate&quot;: &quot;&quot;,
+},
 
-&quot;todate&quot;: &quot;&quot;,
+{
 
-...
+&quot;name&quot;: &quot;NB-IOT&quot;,
+
+&quot;value&quot;: 5.65
+
+},
+
+{
+
+&quot;name&quot;: &quot;LTE-M&quot;,
+
+&quot;value&quot;: 4.23
+
+},
+
+{
+
+&quot;name&quot;: &quot;VoLTE&quot;,
+
+&quot;value&quot;: 7834.98
+
+},
+
+{
+
+&quot;name&quot;: &quot;ViLTE&quot;,
+
+&quot;value&quot;: 4.34
+
+},
+
+{
+
+&quot;name&quot;: &quot;signalling&quot;,
+
+&quot;value&quot;: 0.00
 
 }
 
 ]
+
+}
+
+},
+
+&quot;Outbound&quot;: {
+
+&quot;tax&quot;: {
+
+&quot;rate&quot;: 6
+
+},
+
+&quot;currency&quot;: &quot;SDR&quot;,
+
+&quot;services&quot;: {
+
+&quot;voice&quot;: {
+
+&quot;MOC&quot;: {
+
+&quot;local&quot;: 8309.07,
+
+&quot;backHome&quot;: 83.00,
+
+&quot;premium&quot;: 309.00,
+
+&quot;international&quot;: 135.09,
+
+&quot;ROW&quot;: 0.00,
+
+&quot;zones&quot;: [{
+
+&quot;name&quot;: &quot;EU&quot;,
+
+&quot;value&quot;: 1.02
+
+},
+
+{
+
+&quot;name&quot;: &quot;EEA&quot;,
+
+&quot;value&quot;: 3.02
+
+}
+
+]
+
+},
+
+&quot;MTC&quot;: 89.49
+
+},
+
+&quot;SMS&quot;: {
+
+&quot;MO&quot;: 342.09,
+
+&quot;MT&quot;: 0.00
+
+},
+
+&quot;data&quot;: [{
+
+&quot;name&quot;: &quot;GPRS&quot;,
+
+&quot;value&quot;: 534.67
+
+},
+
+{
+
+&quot;name&quot;: &quot;M2M&quot;,
+
+&quot;value&quot;: 2.11
+
+},
+
+{
+
+&quot;name&quot;: &quot;NB-IOT&quot;,
+
+&quot;value&quot;: 0.0
+
+},
+
+{
+
+&quot;name&quot;: &quot;LTE-M&quot;,
+
+&quot;value&quot;: 0.0
+
+},
+
+{
+
+&quot;name&quot;: &quot;VoLTE&quot;,
+
+&quot;value&quot;: 1243.67
+
+},
+
+{
+
+&quot;name&quot;: &quot;ViLTE&quot;,
+
+&quot;value&quot;: 2.65
+
+},
+
+{
+
+&quot;name&quot;: &quot;signalling&quot;,
+
+&quot;value&quot;: 0.00
+
+}
+
+]
+
+}
+
+}
+
+}
 
 }
