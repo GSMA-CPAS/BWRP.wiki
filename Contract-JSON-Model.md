@@ -26,14 +26,6 @@ class Contract {
 		payment: {
 			taxesIncluded: Boolean,	
 		},
-		signers: {
-			[PartyId]: [
-				{
-					name: String,
-					role: String
-				}
-			],
-		},
 		partyInformation: {
 			[PartyId]: {
 				contractCurrency: Currency,
