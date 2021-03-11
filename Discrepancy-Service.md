@@ -137,6 +137,65 @@ Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settl
 
 **Usage Example:**
 
-Please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
+```
+{
+  "header": {
+	"version": "1.0",
+	"type": "usage",
+        "context": "home"
+  },
+  "body": { 
+	"inbound": [
+		{
+			"yearMonth": "202001",
+			"homeTadig": "TMUS",
+			"visitorTadig": "DTAG",
+			"service": "SMS MO",
+			"usage": "5208.2115",
+			"units": "SMS",
+			"charges": "104.16423",
+			"taxes": "0",
+			"currency": "EUR"
+		},
+		{
+			"yearMonth": "202001",
+			"homeTadig": "TMUS", 
+			"visitorTadig": "DTAG", 
+			"service": "MOC Back Home",
+			"usage": "2149.896",
+			"units": "min",
+			"charges": "322.4844",
+			"taxes": "0",
+			"currency": "EUR"
+		}
+		],
+	"outbound": [
+		{
+			"yearMonth": "202012",
+			"homeTadig": "DTAG",
+			"visitorTadig": "TMUS",
+			"service": "MOC Back Home",
+			"usage": "13554.87133",
+			"units": "min",
+			"charges": "2033.2306995",
+			"taxes": "0",
+			"currency": "EUR"
+		},
+		{
+			"yearMonth": "202012",
+			"homeTadig": "DTAG",
+			"visitorTadig": "TMUS",
+			"service": "GPRS",
+			"usage": "16101.93585",
+			"units": "MB",
+			"charges": "4830.580755",
+			"taxes": "0",
+			"currency": "EUR"
+		}
+	]
+  }
+}
+```
+For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
 
 
