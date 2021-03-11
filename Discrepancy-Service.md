@@ -16,6 +16,8 @@ GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettleme
 ### API request body
 The API requires usage data or settlement data. In both cases home and partner JSON documents must be sent.
 
+NOTICE:  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.
+
 **Settlement Example:**
 
 ```
@@ -130,8 +132,6 @@ The API requires usage data or settlement data. In both cases home and partner J
 ```
 ```mspOwner``` – defines perspective i.e. the MSP for which a settlement was created  
 ```context``` – defines context: home/partner
-
-NOTICE: ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.
 
 Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-JSON-Model
 
