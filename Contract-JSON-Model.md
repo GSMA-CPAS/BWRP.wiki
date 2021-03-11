@@ -97,6 +97,18 @@ class Contract {
 Example model instance:
 ```
 {
+   "header":{
+      "msps":{
+         "DTAG":{
+            "minSignatures":2
+         },
+         "TMUS":{
+            "minSignatures":2
+         }
+      },
+      "type":"contract",
+      "version":"1.0"
+   },
    "body":{
       "version":"gsma-bwr-roaming-v1",
       "metadata":{
@@ -247,24 +259,6 @@ Example model instance:
          "payment":{
             "taxesIncluded":true
          },
-         "signers":{
-            "DTAG":[
-               {
-                  "name":"asdf",
-                  "role":"asdf"
-               },
-               {
-                  "name":"gasdg",
-                  "role":"asdg"
-               }
-            ],
-            "TMUS":[
-               {
-                  "name":"asdf",
-                  "role":"fdsa"
-               }
-            ]
-         },
          "prolongation":12,
          "contractParties":[
             "DTAG",
@@ -295,18 +289,6 @@ Example model instance:
             }
          }
       }
-   },
-   "header":{
-      "msps":{
-         "DTAG":{
-            "minSignatures":2
-         },
-         "TMUS":{
-            "minSignatures":2
-         }
-      },
-      "type":"contract",
-      "version":"1.0"
    }
 }
 ```
