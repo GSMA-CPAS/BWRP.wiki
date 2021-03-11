@@ -23,10 +23,10 @@ The API requires usage data or settlement data. In both cases home and partner J
 	"header": {
 		"version": "1.0",
 		"type": "settlement",
+                "mspOwner": "DTAG"
+		"context": "home"
 	},
 	"body": {
-		"mspOwner": "DTAG"
-		"context": "home"
 		"fromdate": "",
 		"todate": "",
 		"inbound": {
