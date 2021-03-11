@@ -133,6 +133,7 @@ The API requires usage data or settlement data. In both cases home and partner J
 
 NOTICE: ```mspOwner``` & ```context``` were moved from the header to the body. These informations are specific to the discrepancy calculation logic and the header shall be more generic.
 
+Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-JSON-Model
 
 **Usage Example:**
 
