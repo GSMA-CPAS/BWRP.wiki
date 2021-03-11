@@ -142,6 +142,7 @@ Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settl
   "header": {
 	"version": "1.0",
 	"type": "usage",
+        "mspOwner": "ORANGE",
         "context": "home"
   },
   "body": { 
