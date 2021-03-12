@@ -1,4 +1,3 @@
-![test](fille:///C:\Users\Lukasz\Desktop\Blockchain\Settlement\UsageDiscrepancy)# Usage Discrepancy
 
 ## General
 The Discrepancy Service is responsible for the discrepancy calculation between usages and settlements. 
