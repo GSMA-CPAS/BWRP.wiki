@@ -83,4 +83,14 @@ The API requires home and partner usage JSON documents to be sent.
 ```
 NOTICE: ```mspOwner```is optional in case of Usage JSON being sent from Common-adapter to Discrepancy Service.
 
-For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
+For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.
+
+## Screens
+
+### GENERAL INFORMATION
+![image](https://user-images.githubusercontent.com/71081273/110917084-cc4dbd80-8319-11eb-9995-45a036dbea29.png)
+
+### INBOUND DETAILS
+![image1](https://user-images.githubusercontent.com/71081273/110917094-d079db00-8319-11eb-8a4f-cfce5e30533d.png)
+
+
