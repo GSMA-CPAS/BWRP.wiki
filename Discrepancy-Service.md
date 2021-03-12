@@ -16,7 +16,7 @@ GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettleme
 ### API request body
 The API requires usage data or settlement data. In both cases home and partner JSON documents must be sent.
 
-**NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.
+**NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
          There is no need to send these fields over Common-Adapter - UI interface.
 
 **Settlement Example:**
