@@ -1,6 +1,3 @@
-![usage_discrepancy_context_aggregation](https://user-images.githubusercontent.com/71081273/110914121-3e240800-8316-11eb-87b0-f408749a391f.png)
-
-
 ## General
 The Usage Discrepancy functionality is responsible for the discrepancy calculation between usages. 
 In order to return required calculations it must be provided with two usages: home & partner
