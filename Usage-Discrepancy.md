@@ -1,4 +1,4 @@
-# Discrepancy Service
+# Usage Discrepancy
 
 ## General
 The Discrepancy Service is responsible for the discrepancy calculation between usages and settlements. 
