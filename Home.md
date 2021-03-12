@@ -30,5 +30,6 @@ Detailed instructions for running and configuring components can be found in the
 
 ## Discrepancy Service
 * [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service)
+* [Usage Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Usage-Discrepancy)
 
 
