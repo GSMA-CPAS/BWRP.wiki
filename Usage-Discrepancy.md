@@ -11,7 +11,7 @@ GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUs
 (please replace localhost and XXXX port accordingly)  
 
 ## Call Flow
-![usage_discrepancy_context_aggregation](https://user-images.githubusercontent.com/71081273/110916447-15e9d880-8319-11eb-93e3-8c5126132405.png)
+![usage_discrepancy_context_aggregation](https://user-images.githubusercontent.com/71081273/110918273-42065900-831b-11eb-8707-971c0dde1dad.png)
 
 ### API request body
 The API requires home and partner usage JSON documents to be sent.
