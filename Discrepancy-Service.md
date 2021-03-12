@@ -198,7 +198,7 @@ Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settl
   }
 }
 ```
-NOTICE: ```mspOwner```is optional in case of Usage JSON being sent from Common-adapter to Discrepancy Service.
+**NOTICE:** ```mspOwner```is optional in case of Usage JSON being sent from Common-adapter to Discrepancy Service.
 
 For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.  
 
