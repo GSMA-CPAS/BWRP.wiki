@@ -1,4 +1,5 @@
-[[images/StoreDocumentSequence.png]]
+![usage_discrepancy_context_aggregation](https://user-images.githubusercontent.com/71081273/110914121-3e240800-8316-11eb-87b0-f408749a391f.png)
+
 
 ## General
 The Discrepancy Service is responsible for the discrepancy calculation between usages and settlements. 
