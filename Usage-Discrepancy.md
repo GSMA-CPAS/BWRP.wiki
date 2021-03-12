@@ -93,4 +93,5 @@ For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issu
 ### INBOUND DETAILS
 ![image1](https://user-images.githubusercontent.com/71081273/110917094-d079db00-8319-11eb-8a4f-cfce5e30533d.png)
 
-
+### OUTBOUND DETAILS
+![image2](https://user-images.githubusercontent.com/71081273/110917845-ac6ac980-831a-11eb-8341-8cd8479eddea.png)
