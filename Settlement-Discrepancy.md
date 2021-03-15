@@ -152,3 +152,7 @@ Settlement Report JSON: https://github.com/GSMA-CPAS/BWRP-discrepancy-service/is
 ![image1](https://user-images.githubusercontent.com/71081273/111121394-e0d5c400-856c-11eb-8947-4c39a34a7bea.png)
 
 **PARTNER PERSPECTIVE:**
+
+![imageParter](https://user-images.githubusercontent.com/71081273/111121646-37430280-856d-11eb-8cae-2bcf94bd5186.png)
+
+![imagePartner1](https://user-images.githubusercontent.com/71081273/111121665-3c07b680-856d-11eb-9b96-3a4466907609.png)
