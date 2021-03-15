@@ -1,0 +1,22 @@
+## General
+The Settlement Discrepancy functionality is responsible for the discrepancy calculation between settlements. 
+In order to return required calculations it must be provided with two settlements: home & partner
+
+## API
+The [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service) provides an API to request settlement discrepancy calculation based on provided settlements.
+The result is the discrepancy report which can be directly used by settlement related UI.
+
+GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}  
+
+(please replace localhost and XXXX port accordingly)  
+
+## Call Flow
+
+
+### API request body
+The API requires home and partner settlement JSON documents to be sent.
+
+**NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
+         There is no need to send these fields over Common-Adapter - UI interface.
+
+
