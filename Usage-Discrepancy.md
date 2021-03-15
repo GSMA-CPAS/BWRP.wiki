@@ -16,9 +16,6 @@ GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUs
 ### API request body
 The API requires home and partner usage JSON documents to be sent.
 
-**NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
-         There is no need to send these fields over Common-Adapter - UI interface.
-
 **Usage Example:**
 
 ```
@@ -84,6 +81,9 @@ The API requires home and partner usage JSON documents to be sent.
 **NOTICE:** ```mspOwner```is optional in case of Usage JSON being sent from Common-adapter to Discrepancy Service.
 
 For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issues/56.
+
+**NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
+         There is no need to send these fields over Common-Adapter - UI interface.
 
 ## Screens
 
