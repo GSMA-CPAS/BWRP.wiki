@@ -12,6 +12,7 @@ GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettleme
 
 ## Call Flow
 
+![settlement_discrepancy_with_context](https://user-images.githubusercontent.com/71081273/111119995-1b3e6180-856b-11eb-92c8-fb52b888ec4a.png)
 
 ### API request body
 The API requires home and partner settlement JSON documents to be sent.
