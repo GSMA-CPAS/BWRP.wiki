@@ -142,3 +142,10 @@ Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settl
 The Settlement Report by definition is a discrepancy report regarding home & partner settlements.
 
 Settlement Report JSON: https://github.com/GSMA-CPAS/BWRP-discrepancy-service/issues/3.
+
+### Screens
+
+![image](https://user-images.githubusercontent.com/71081273/111121334-ce5b8a80-856c-11eb-9009-550cc6fffb7f.png)
+
+![image1](https://user-images.githubusercontent.com/71081273/111121394-e0d5c400-856c-11eb-8947-4c39a34a7bea.png)
+
