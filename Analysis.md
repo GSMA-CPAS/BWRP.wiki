@@ -1,0 +1,1 @@
+[TechnicalImplications_v0.4.pptx](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6139963/TechnicalImplications_v0.4.pptx)
