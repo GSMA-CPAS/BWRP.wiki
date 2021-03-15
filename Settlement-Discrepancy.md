@@ -136,3 +136,9 @@ Description of the Settlement JSON: https://github.com/GSMA-CPAS/BWRP/wiki/Settl
 
 **NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
          There is no need to send these fields over Common-Adapter - UI interface.
+
+### Settlement Report
+
+The Settlement Report by definition is a discrepancy report regarding home & partner settlements.
+
+For aaditional details please refer to https://github.com/GSMA-CPAS/BWRP-discrepancy-service/issues/3.
