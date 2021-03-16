@@ -1,7 +1,7 @@
 ## General
 The Usage and Settlement discrepancies are the functionalities provided by Common-Adapter and dedicated Discrepancy Service.
 
-Call flows and details abount both discrepancies can be found [Usage Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Usage-Discrepancy) and [Settlement Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-Discrepancy)
+Call flows and details abount both discrepancies can be found: [Usage Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Usage-Discrepancy) and [Settlement Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-Discrepancy)
 
 ## Common-Adapter API
 
