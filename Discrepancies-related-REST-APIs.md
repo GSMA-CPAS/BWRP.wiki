@@ -3,7 +3,7 @@ The Usage and Settlement discrepancies are the functionalities provided by Commo
 
 Call flows and details abount both discrepancies can be found [Usage Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Usage-Discrepancy) and [Settlement Discrepancy](https://github.com/GSMA-CPAS/BWRP/wiki/Settlement-Discrepancy)
 
-## Common-adapter API
+## Common-Adapter API
 
 GET http://localhost:XXXX/contracts/{contractId}/usages/{usageId}/**discrepancy**?partnerUsageId={partnerUsageId}
 GET http://localhost:XXXX/contracts/{contractId}/settlements/{settlementId}/**discrepancy**?partnerSettlementId={partnerSettlementId}
