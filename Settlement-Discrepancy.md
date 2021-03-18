@@ -6,7 +6,7 @@ In order to return required calculations it must be provided with two settlement
 The [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service) provides an API to request settlement discrepancy calculation based on provided settlements.
 The result is the discrepancy report which can be directly used by settlement related UI.
 
-GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}  
+PUT http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}  
 
 (please replace localhost and XXXX port accordingly)  
 
