@@ -390,5 +390,5 @@ Sub-services under &quot;data&quot; services are defined as JSON array to accomm
 
 }
 
-## More details:    
+## MS Word version:    
 [BWR_Settlement-Document-Structure_v2.0.docx](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6163439/BWR_Settlement-Document-Structure_v2.0.docx)
