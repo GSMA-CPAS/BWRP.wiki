@@ -6,7 +6,7 @@ In order to return required calculations it must be provided with two usages: ho
 The [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP/wiki/Discrepancy-Service) provides an API to request usage discrepancy calculation based on provided usages.
 The result is the discrepancy report which can be directly used by usage report related UI.
 
-GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}  
+PUT http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}  
 
 (please replace localhost and XXXX port accordingly)  
 
