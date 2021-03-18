@@ -14,8 +14,8 @@ GET http://localhost:XXXX/contracts/{contractId}/settlements/{settlementId}/disc
 The Discrepancy Service provides an API to request discrepancy calculation based on provided usages or settlements.
 The result is the discrepancy report which can be directly used by settlement related UI.
 
-GET http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}  
-GET http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}
+PUT http://localhost:XXXX/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}  
+PUT http://localhost:XXXX/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}
 
 (please replace localhost and XXXX port accordingly) 
 
