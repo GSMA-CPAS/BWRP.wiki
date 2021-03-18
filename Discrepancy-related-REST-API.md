@@ -5,8 +5,8 @@ Call flows and details abount both discrepancies can be found here: [Usage Discr
 
 ## Common-Adapter API
 
-PUT http://localhost:XXXX/contracts/{contractId}/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}   
-PUT http://localhost:XXXX/contracts/{contractId}/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}
+GET http://localhost:XXXX/contracts/{contractId}/usages/{usageId}/discrepancy?partnerUsageId={partnerUsageId}   
+GET http://localhost:XXXX/contracts/{contractId}/settlements/{settlementId}/discrepancy?partnerSettlementId={partnerSettlementId}
 
 (please replace localhost and XXXX port accordingly) 
 
