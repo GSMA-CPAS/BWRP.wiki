@@ -85,7 +85,7 @@ For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issu
 **NOTICE:**  ```mspOwner``` & ```context``` are ONLY provided over the interface between Common-adapter and Discrepancy Service.   
          There is no need to send these fields over Common-Adapter - UI interface.
 
-## Usage Discrepancy Report
+## Usage Discrepancy Report JSON
 Please refer to: https://github.com/GSMA-CPAS/BWRP-discrepancy-service/issues/3
 
 ## Screens
