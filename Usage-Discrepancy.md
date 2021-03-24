@@ -23,7 +23,7 @@ The API requires home and partner usage JSON documents to be sent.
   "header": {
 	"version": "1.0",
 	"type": "usage",
-        "mspOwner": "ORANGE",
+        "mspOwner": "DTAG",
         "context": "home"
   },
   "body": { 
