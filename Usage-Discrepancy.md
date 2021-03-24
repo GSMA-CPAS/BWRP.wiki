@@ -95,3 +95,6 @@ For additional details please refer to https://github.com/GSMA-CPAS/BWRP-UI/issu
 
 ### OUTBOUND DETAILS
 ![image2](https://user-images.githubusercontent.com/71081273/110917845-ac6ac980-831a-11eb-8341-8cd8479eddea.png)
+
+## Usage Discrepancy Report
+Please refer to: https://github.com/GSMA-CPAS/BWRP-discrepancy-service/issues/3
