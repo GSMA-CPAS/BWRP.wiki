@@ -145,7 +145,7 @@ Settlement Discrepancy Report JSON: https://github.com/GSMA-CPAS/BWRP-discrepanc
 
 ![settlementReport](https://user-images.githubusercontent.com/71081273/111144914-fd332a00-8587-11eb-969b-8fc4923a17c3.png)
 
-The Settlement Report is by definition a discrepancy report as a whole.
+The Settlement Report is by definition a discrepancy report as a whole. Colloquially also known as a _dashboard_.
 
 ### Screens
 
