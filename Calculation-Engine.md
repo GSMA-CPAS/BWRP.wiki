@@ -53,12 +53,12 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"5"
+                                    "start":0,
+                                    "linearPrice":5
                                  },
                                  {
-                                    "start":"1500",
-                                    "linearPrice":"3"
+                                    "start":1500,
+                                    "linearPrice":3
                                  }
                               ]
                            }
@@ -70,7 +70,7 @@ Example:
                      "usagePricing":{
                         "ratingPlan":{
                            "rate":{
-                              "fixedPrice":"1500"
+                              "fixedPrice":1500
                            }
                         }
                      }
@@ -82,17 +82,17 @@ Example:
                            "balancedRate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"15"
+                                    "start":0,
+                                    "linearPrice":15
                                  }
                               ]
                            },
                            "unbalancedRate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"20",
-                                    "fixedPrice":"1000"
+                                    "start":0,
+                                    "linearPrice":20,
+                                    "fixedPrice":1000
                                  }
                               ]
                            }
@@ -104,7 +104,7 @@ Example:
                      "usagePricing":{
                         "ratingPlan":{
                            "rate":{
-                              "linearPrice":"12"
+                              "linearPrice":12
                            }
                         }
                      }
@@ -116,12 +116,12 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"12"
+                                    "start":0,
+                                    "linearPrice":12
                                  },
                                  {
-                                    "start":"1000",
-                                    "linearPrice":"5"
+                                    "start":1000,
+                                    "linearPrice":5
                                  }
                               ]
                            }
@@ -154,8 +154,8 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "fixedPrice":"5000"
+                                    "start":0,
+                                    "fixedPrice":5000
                                  }
                               ]
                            }
@@ -169,8 +169,8 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "fixedPrice":"3000"
+                                    "start":0,
+                                    "fixedPrice":3000
                                  }
                               ]
                            }
@@ -184,17 +184,17 @@ Example:
                            "balancedRate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"15"
+                                    "start":0,
+                                    "linearPrice":15
                                  }
                               ]
                            },
                            "unbalancedRate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"20.5",
-                                    "fixedPrice":"1000"
+                                    "start":0,
+                                    "linearPrice":20.5,
+                                    "fixedPrice":1000
                                  }
                               ]
                            }
@@ -208,8 +208,8 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"15"
+                                    "start":0,
+                                    "linearPrice":15
                                  }
                               ]
                            }
@@ -223,12 +223,12 @@ Example:
                            "rate":{
                               "thresholds":[
                                  {
-                                    "start":"0",
-                                    "linearPrice":"12"
+                                    "start":0,
+                                    "linearPrice":12
                                  },
                                  {
-                                    "start":"500",
-                                    "linearPrice":"8"
+                                    "start":500,
+                                    "linearPrice":8
                                  }
                               ]
                            }
@@ -244,41 +244,41 @@ Example:
       "inbound":[
          {
             "service":"SMSMO",
-            "usage":"3000",
-            "charges":"1007",
-            "taxes":"15",
+            "usage":3000,
+            "charges":1007,
+            "taxes":15,
             "homeTadig":"FRAF1",
             "visitorTadig":"DEUD1"
          },
          {
             "service":"MOC International",
-            "usage":"5000",
-            "charges":"3003",
-            "taxes":"15",
+            "usage":5000,
+            "charges":3003,
+            "taxes":15,
             "homeTadig":"BELMO",
             "visitorTadig":"NLDDT"
          },
          {
             "service":"VOLTE",
-            "usage":"3000",
-            "charges":"1000",
-            "taxes":"10",
+            "usage":3000,
+            "charges":1000,
+            "taxes":10,
             "homeTadig":"FRAF1",
             "visitorTadig":"NLDDT"
          },
          {
             "service":"MOC EU",
-            "usage":"6000",
-            "charges":"900",
-            "taxes":"9",
+            "usage":6000,
+            "charges":900,
+            "taxes":9,
             "homeTadig":"FRAF1",
             "visitorTadig":"NLDDT"
          },
          {
             "service":"NB-IOT",
-            "usage":"2000",
-            "charges":"600",
-            "taxes":"6",
+            "usage":2000,
+            "charges":600,
+            "taxes":6,
             "homeTadig":"FRAF1",
             "visitorTadig":"NLDDT"
          }
@@ -286,41 +286,41 @@ Example:
       "outbound":[
          {
             "service":"SMSMO",
-            "usage":"3000.5",
-            "charges":"1007",
-            "taxes":"15",
+            "usage":3000.5,
+            "charges":1007,
+            "taxes":15,
             "homeTadig":"NLDDT",
             "visitorTadig":"BELMO"
          },
          {
             "service":"MOC International",
-            "usage":"2000",
-            "charges":"1005",
-            "taxes":"15",
+            "usage":2000,
+            "charges":1005,
+            "taxes":15,
             "homeTadig":"DEUD1",
             "visitorTadig":"BELMO"
          },
          {
             "service":"VOLTE",
-            "usage":"2000",
-            "charges":"800.5",
-            "taxes":"8",
+            "usage":2000,
+            "charges":800.5,
+            "taxes":8,
             "homeTadig":"NLDDT",
             "visitorTadig":"FRAF1"
          },
          {
             "service":"MOC EU",
-            "usage":"4000",
-            "charges":"1200",
-            "taxes":"12",
+            "usage":4000,
+            "charges":1200,
+            "taxes":12,
             "homeTadig":"DEUD1",
             "visitorTadig":"BELMO"
          },
          {
             "service":"NB-IOT",
-            "usage":"3000",
-            "charges":"800",
-            "taxes":"8",
+            "usage":3000,
+            "charges":800,
+            "taxes":8,
             "homeTadig":"DEUD1",
             "visitorTadig":"BELMO"
          }
@@ -346,7 +346,8 @@ Example:
                 "NLDDT",
                 "DEUD1"
             ],
-            "dealValue": "12000",
+            "dealValue": 12000,
+            "usage": 3000,
             "type": "inbound"
         },
         {
@@ -359,7 +360,8 @@ Example:
                 "NLDDT",
                 "DEUD1"
             ],
-            "dealValue": "1500",
+            "dealValue": 1500,
+            "usage": 5000,
             "type": "inbound"
         },
         {
@@ -372,7 +374,8 @@ Example:
                 "NLDDT",
                 "DEUD1"
             ],
-            "dealValue": "51000",
+            "dealValue": 51000,
+            "usage": 3000,
             "type": "inbound"
         },
         {
@@ -385,7 +388,8 @@ Example:
                 "NLDDT",
                 "DEUD1"
             ],
-            "dealValue": "72000",
+            "dealValue": 72000,
+            "usage": 6000,
             "type": "inbound"
         },
         {
@@ -398,7 +402,8 @@ Example:
                 "NLDDT",
                 "DEUD1"
             ],
-            "dealValue": "17000",
+            "dealValue": 17000,
+            "usage": 2000,
             "type": "inbound"
         },
         {
@@ -411,7 +416,8 @@ Example:
                 "BELMO",
                 "FRAF1"
             ],
-            "dealValue": "5000",
+            "dealValue": 5000,
+            "usage": 3000.5,
             "type": "outbound"
         },
         {
@@ -424,7 +430,8 @@ Example:
                 "BELMO",
                 "FRAF1"
             ],
-            "dealValue": "3000",
+            "dealValue": 3000,
+            "usage": 2000,
             "type": "outbound"
         },
         {
@@ -437,7 +444,8 @@ Example:
                 "BELMO",
                 "FRAF1"
             ],
-            "dealValue": "30000",
+            "dealValue": 30000,
+            "usage": 2000,
             "type": "outbound"
         },
         {
@@ -450,7 +458,8 @@ Example:
                 "BELMO",
                 "FRAF1"
             ],
-            "dealValue": "60000",
+            "dealValue": 60000,
+            "usage": 4000,
             "type": "outbound"
         },
         {
@@ -463,7 +472,8 @@ Example:
                 "BELMO",
                 "FRAF1"
             ],
-            "dealValue": "26000",
+            "dealValue": 26000,
+            "usage": 3000,
             "type": "outbound"
         }
     ]
