@@ -11,8 +11,7 @@ class Contract {
 	
 	metadata: {
 		id: String,	
-		name?: String,
-		type?: String,	
+		name?: String,	
 		authors?: String,
 	},
 	
@@ -21,7 +20,7 @@ class Contract {
 		term: {
 			start: DateTime,
 			end: DateTime | undefined,
-			prolongation: TimeSpan,
+			prolongation?: Number,
 		},
 		payment: {
 			taxesIncluded: Boolean,	
@@ -29,14 +28,7 @@ class Contract {
 		partyInformation: {
 			[PartyId]: {
 				contractCurrency: Currency,
-				defaultTadigCodes: TadigCode[],
-				tadigGroups: {
-					[GroupCode]: {
-						name: String,
-						tadigs: TadigCode[],
-					}
-				},
-				alsoContractParty: Boolean,
+				defaultTadigCodes: TadigCode[]
 			}
 		}
 	},
@@ -105,7 +97,6 @@ Example model instance:
       "version":"gsma-bwr-roaming-v1",
       "metadata":{
          "name":"Contract Name",
-         "type":"Normal",
          "authors":"Hello,Goodbye"
       },
       "discounts":{
@@ -126,14 +117,14 @@ Example model instance:
                               "rate":{
                                  "thresholds":[
                                     {
-                                       "start":"0",
-                                       "fixedPrice":"124",
-                                       "linearPrice":"124"
+                                       "start":0,
+                                       "fixedPrice":124,
+                                       "linearPrice":124
                                     },
                                     {
-                                       "start":"125",
-                                       "fixedPrice":"125",
-                                       "linearPrice":"125"
+                                       "start":125,
+                                       "fixedPrice":125,
+                                       "linearPrice":125
                                     }
                                  ]
                               }
@@ -170,18 +161,18 @@ Example model instance:
                               "balancedRate":{
                                  "thresholds":[
                                     {
-                                       "start":"0",
-                                       "fixedPrice":"1243",
-                                       "linearPrice":"124"
+                                       "start":0,
+                                       "fixedPrice":1243,
+                                       "linearPrice":124
                                     }
                                  ]
                               },
                               "unbalancedRate":{
                                  "thresholds":[
                                     {
-                                       "start":"0",
-                                       "fixedPrice":"124",
-                                       "linearPrice":"124"
+                                       "start":0,
+                                       "fixedPrice":124,
+                                       "linearPrice":124
                                     }
                                  ]
                               }
@@ -194,9 +185,9 @@ Example model instance:
                               "rate":{
                                  "thresholds":[
                                     {
-                                       "start":"0",
-                                       "fixedPrice":"123",
-                                       "linearPrice":"123"
+                                       "start":0,
+                                       "fixedPrice":123,
+                                       "linearPrice":123
                                     }
                                  ]
                               }
@@ -223,9 +214,9 @@ Example model instance:
                               "rate":{
                                  "thresholds":[
                                     {
-                                       "start":"0",
-                                       "fixedPrice":"124",
-                                       "linearPrice":"124"
+                                       "start":0,
+                                       "fixedPrice":124,
+                                       "linearPrice":124
                                     }
                                  ]
                               }
@@ -258,9 +249,6 @@ Example model instance:
          ],
          "partyInformation":{
             "DTAG":{
-               "tadigGroups":{
-                  
-               },
                "contractCurrency":"EUR",
                "defaultTadigCodes":[
                   "ABC",
@@ -269,9 +257,6 @@ Example model instance:
                ]
             },
             "TMUS":{
-               "tadigGroups":{
-                  
-               },
                "contractCurrency":"JPY",
                "defaultTadigCodes":[
                   "HIJ",
