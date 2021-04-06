@@ -8,4 +8,4 @@
 
 * Atomic Setup - Tested scripts manually and added results here - [Link](https://github.com/GSMA-CPAS/BWRP/tree/master/atomic_setup/tests/Atomic_Setup_TestCases.xlsx)
 
-* BWRP Ledger Benchmark Testing - Stress testing on single peer with simultaneous requests - [Link](https://github.com/GSMA-CPAS/BWRP-chaincode/wiki/test/BWRP_Ledger_Benchmark_Testing.docx)
+* BWRP Ledger Benchmark Testing - Stress testing on single peer with simultaneous requests - [Link](https://github.com/GSMA-CPAS/BWRP/wiki/test/BWRP_Ledger_Benchmark_Testing.docx)
