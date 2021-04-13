@@ -1,3 +1,3 @@
 ## General
 
-List of the new requirements that can be further analyzed.
+List of new requirements that can be analyzed further.
