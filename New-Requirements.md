@@ -7,3 +7,7 @@ List of new requirements that can be analyzed further.
 **1. Start timeline again.**
 
 User shall have the option to continue the timeline after the settlement was generated for the first time. So after settlement you have at the end of the timeline you have a button again where you can upload new settlement reports, so start the process again. Of course previously uploaded reports and settlements stay in place.
+
+**2. Add business logic to Accept and Reject buttons.**
+
+User shall have the option to accept or reject the final settlement report. When accepting the settlement, it is the same as the signing process to officially change the status to completed by both partners.  Therefore, both parties must 'accept it' by initiating the signing process (in the back-end).
