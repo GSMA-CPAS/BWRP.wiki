@@ -12,9 +12,9 @@
     * Header must be available for signing
 * [Click here](User-certificates) for a detailed description of the user certificate format and revocation mechanism
 * Three signature algorithms are supported and not configurable for the time being. The respective string must be passed within the signature object:
-  * "SHA256-RSA"
-  * "DSA-SHA256"
-  * "ECDSA-SHA256"
+  * "sha256WithRsaEncryption"
+  * "dsaWithSha256"
+  * "ecdsaWithSha256"
 
 ## Document Hash
 * Hash is stored on the ledger to facilitate document validation
