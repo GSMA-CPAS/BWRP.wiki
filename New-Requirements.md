@@ -28,6 +28,10 @@ The system will help in the ‘automatic’ decision in the settlement where we 
 
 Revenue commitments section in general information tab of the discrepancy report should be completed with numbers, probably using values from the contract.
 
+**6. Signature algorithms specified in the contract.**
+
+Later on such specification can be used to negotiate an algorithm that is accepted by both parties.
+
 
 
 
