@@ -12,9 +12,9 @@ User shall have the option to continue the timeline after the settlement was gen
 
 User shall have the option to accept or reject the final settlement report. When accepting the settlement, it is the same as the signing process to officially change the status to completed by both partners.  Therefore, both parties must 'accept it' by initiating the signing process (in the back-end).
 
-**3. Multiple timeline support.**
+**3. Full multiple timeline support.**
 
-For now we support multiple contracts i.e. you can generate settlements and discrepancies from any context defined by any contract, in other words from any UI timeline, but there is a constraint: if you have multiple timelines in multiple tabs within your web brower window then you could encounter a race condition which could cause some errors when doing settlement discrepancies.   
+For now we support multiple timelines i.e. you can generate settlements and discrepancies from any context defined by any contract, in other words from any UI timeline, but there is a constraint: if you have multiple timelines in multiple tabs within your web brower window then you could encounter a race condition which could cause some errors when doing settlement discrepancies.   
 At usage discprency func. level there is no such constraint. 
 This constraint can be (quite easily) removed using several approaches.
 
