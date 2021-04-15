@@ -24,6 +24,10 @@ In MVP it’s not in focus, but we could work with thresholds (50:50 split if di
 The system will help in the ‘automatic’ decision in the settlement where we will have the traffic and financial view 
 (tolerance to be defined) Tolerance = 2% AND a maximum of 1000 €.
 
+**5. Total revenue commitments shall be set.**
+
+Revenue commitments section in general information tab of the discrepancy report should be completed with numbers, probably using values from the contract.
+
 
 
 
