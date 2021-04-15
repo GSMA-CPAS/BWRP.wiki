@@ -37,6 +37,14 @@ Later on such specification can be used to negotiate (based e.g. on priorities) 
 The usage/settlement ID encoded in URL as the home ID must be validated if it is really home. The same with partner.
 Moreover, RESTful endpoints shall be idempotent, clients can make that same call i.e. with the same IDs repeatedly while producing the same result. In other words, making multiple identical requests has the same effect as making a single request.
 
+**8. Faulty JSON block.**
+
+Block can be incomplete, can have typos, etc.
+
+**9. Settlement JSON to be updated.**
+
+MOC services shall be specified using JSON array just like it is in case of Data services - this could allow for flexible addition of new MOC services.
+
 
 
 
