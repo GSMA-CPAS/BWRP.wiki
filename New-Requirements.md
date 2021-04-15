@@ -30,7 +30,7 @@ Revenue commitments section in general information tab of the discrepancy report
 
 **6. Signature algorithms specified in the contract.**
 
-Later on such specification can be used to negotiate an algorithm that is accepted by both parties.
+Later on such specification can be used to negotiate (based e.g. on priorities) an algorithm that is accepted by both parties.
 
 
 
