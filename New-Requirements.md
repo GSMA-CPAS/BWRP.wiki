@@ -32,6 +32,13 @@ Revenue commitments section in general information tab of the discrepancy report
 
 Later on such specification can be used to negotiate (based e.g. on priorities) an algorithm that is accepted by both parties.
 
+**7. IDs sent in URL of the discrepancy service shall be validated.**
+
+The usage/settlement ID encoded in URL as the home ID must be validated if it is really home. The same with partner.
+Moreover, RESTful endpoints shall be idempotent, clients can make that same call i.e. with the same IDs repeatedly while producing the same result. In other words, making multiple identical requests has the same effect as making a single request.
+
+
+
 
 
 
