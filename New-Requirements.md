@@ -15,7 +15,7 @@ User shall have the option to accept or reject the final settlement report. When
 **3. Multiple timeline support.**
 
 For now we support multiple contracts i.e. you can generate settlements and discrepancies from any context defined by any contract, in other words from any UI timeline, but there is a constraint: if you have multiple timelines in multiple tabs within your web brower window then you could encounter a race condition which could cause some errors when doing settlement discrepancies.   
-At usage discprency func. level there is no such constraint.
+At usage discprency func. level there is no such constraint. 
 This constraint can be removed using several approaches.
 
 **4. 50:50 split.**
