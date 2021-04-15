@@ -45,6 +45,25 @@ Block can be incomplete, can have typos, etc.
 
 MOC services shall be specified using JSON array just like it is in case of Data services - this could allow for flexible addition of new MOC services.
 
+**10. Handle corresponding zero calculations.**
+
+What about the cases when we have some sub-services included in Usage JSONs but calculations for them included in (corresponding) settlement JSONs are all zeros? From technical point of view it is possible.
+
+Example:
+```
+{
+"service": "MTC",
+"includedInCommitment": false,
+"prevDefaultUnit": "Min",
+"Unit": "Min"
+"pricingModel": "Linear rate",
+"rate": [
+    {
+    "id": "tier-0"
+    "threshold": 0
+    }
+]
+```
 
 
 
