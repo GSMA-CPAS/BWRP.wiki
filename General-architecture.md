@@ -17,6 +17,7 @@ Components of each organisation include:
 * peer
 * webapp
 * blockchain adapter
+* common adapter
 * database
 * CA
 
