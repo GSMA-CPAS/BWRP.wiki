@@ -38,3 +38,9 @@ The reasoning is exemplified in the following issue: https://github.com/GSMA-CPA
 Developers writing Go code should align their code using Golang's default linter [golint](https://github.com/golang/lint).
 
 The chaincode repository contains a script performing formatting and linting: https://github.com/GSMA-CPAS/BWRP-chaincode/blob/master/hybrid/lint.sh
+
+### javascript
+Developers writing Javascript for nodeJS server  should align their code using eslint.
+
+The common-adaptor repository contains an eslinrc profile:
+https://github.com/GSMA-CPAS/BWRP-common-adapter/blob/ba66fb1102bb6ba7b5308db509f15e700ab46497/server/.eslintrc.json
