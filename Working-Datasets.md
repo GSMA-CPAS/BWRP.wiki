@@ -12,7 +12,7 @@ Contact: elira.klosi1@vodafone.com
 Contact: Federico-Claudio.Homberg@telekom.de 
 
   * V1: [20210426 FH Test V4.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6384459/20210426.FH.Test.V4.zip)
-  * V2: [20210427.-.2020.TEF.Dataset.DT.V0.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6384456/20210427.-.2020.TEF.Dataset.DT.V0.zip)
+  * V2: [dataset_Federico_20210427_v2.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6384913/dataset_Federico_20210427_v2.zip)
 
 * Orange:
 Contact: pascal.dejardin@orange.com
