@@ -14,8 +14,8 @@ Detailed instructions for running and configuring components can be found in the
 * [Common Adapter](https://github.com/GSMA-CPAS/BWRP/wiki/Common-adapter) - Mediation layer between Client and MVP
 * [Blockchain Adapter](https://github.com/GSMA-CPAS/BWRP-blockchain-adapter) - Mediation layer to interact with Blockchain Peer / Chaincode
 * [Chaincode](https://github.com/GSMA-CPAS/BWRP-chaincode) - Hyperledger Fabric Chaincode
-* [Offchain DB Adaper](https://github.com/GSMA-CPAS/BWRP-offchain-db-adapter) - Mediation layer between chaincode and transient storage DB
 * [Calculation Service](https://github.com/GSMA-CPAS/BWRP-calculation-service) - Calculates the deal value contains a library and an API
+* [Discrepancy Service](https://github.com/GSMA-CPAS/BWRP-discrepancy-service) - Handles discrepancies
 
 ## Workflows
 * [Exhanging documents off-chain](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange)
