@@ -1,6 +1,6 @@
 ## General
 
-List of new requirements that can be analyzed further.
+List of open issues/new requirements that can be analyzed further.
 
 ### New Requirements ###
 
