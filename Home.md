@@ -37,6 +37,7 @@ Detailed instructions for running and configuring components can be found in the
 
 ## MVP1
 * [Tested Datasets](https://github.com/GSMA-CPAS/BWRP/wiki/Working-Datasets)
+* [Open Issues](https://github.com/GSMA-CPAS/BWRP/wiki/New-Requirements)
 
 
 
