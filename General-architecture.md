@@ -11,19 +11,29 @@ Every organisation entity consist of the following components: peer, frontend, d
 * Using the distributed blockchain architecture, a copy of the ledger is located on multiple organisations at the same time. Transactions flow is implemented by the orderer in the core network, where the consensus algorithm is implemented. This allows for much higher security, as there is no single point of failure and each organisation participates in the networks at the same level as all other organisations.
 * Private certificate authority (CA), allows each organisation or issue cryptographic materials used to connect to the network, sign contracts and manage transactions. This allows for higher security and flexibility compared to a single centralized CA.
 
-## Organisation architecture
+## Layered architecture
 
-Components of each organisation include:
-* peer
-* webapp
-* blockchain adapter
-* common adapter
-* database
-* CA
+Each organization hosts its own software stack. A layered architecture is provided that enables permits plugging in any organization-specific software. In the following, the default stack is presented and explained in detail. Note that only the chaincode is agreed between organizations and used for data exchange and agreements. While the presented versions utilizes a single shared chaincode, future implementations may include multiple chaincodes or blockchains.
 
-Components of the core network include:
-* all organisation components
-* Ordering service
+### UI - Web app (Layer 1)
+The UI layer presents a usable interface to domain experts that facilitates creating, sharing and signing contracts. Due to its modular structure, it is extensible and configurable to meet each organisations needs. Furthermore, it can be substituted with an organisation-specific implementation or legacy system.
+
+### Dependencies - Web app (Layer 2)
+The web application utilizes connected systems for storing data in a dedicated data base or, optionally, user authentication and authorization through SSO. These connected systems are subsumed under Layer 2 - dependencies.
+
+### Common adapter (Layer 2.5)
+The common adapter performs preprocessing of data and is directly connected to Layer 1 and 3. It handles created and received contracts as well as validation. In the future, it may be connected to multiple blockchain adapters, depending on the given use-case.
+
+### Blockchain adapter (Layer 3)
+The BWRP architecture is agnostic to the utilized blockchain implementation. To provide a common interface to Layer 2.5, the blockchain adapter translates all requests into blockchain transactions applicable to the given blockchain implementation.
+
+### Blockchain - Chaincode (Layer 4)
+Layer 4 connects all participants via a distributed ledger. It provides functions to store data such as contract signatures on the ledger, share data confidentially and verify signatures. The layer describes the blockchain setup as well as the shared chaincode. 
+
+### Additional components
+Each organization must also run a Certificate Authority (CA) service to sign and verify transactions.
+
+Furthermore, an ordering service has to be executed by one, more or all organizations.
 
 ## Metadata 
 
