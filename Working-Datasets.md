@@ -12,7 +12,7 @@ Contact: elira.klosi1@vodafone.com
 Contact: Federico-Claudio.Homberg@telekom.de 
 
   * V1: [dataset_Federico_20210427_v1.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6391713/20210426.FH.Test.V4.1.zip)
-  * V2: [dataset_Federico_20210427_v2.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6384913/dataset_Federico_20210427_v2.zip)
+  * V2: [dataset_Federico_20210427_v2.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6384913/dataset_Federico_20210427_v2.zip) - calculations must be corrected
 
 * Orange:
 Contact: pascal.dejardin@orange.com
