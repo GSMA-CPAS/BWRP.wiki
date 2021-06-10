@@ -15,7 +15,7 @@ The signaure process is depicted in the following diagram, please also note the 
 **Returns**: signature: {algrorithm, certificate, signature}
 
 * algorithm: describes the signature algorithm to sign the payload as string, e.g. `ecdsaWithSHA256` or `sha256WithRSAEncryption`
-* certificate: user-specific certificate holding the `CanSign:yes` attribute and the public key for verifying the signature. Should be issued by a CA that is either the root CA stored in the chaincode or part of a certificate chain thereof.
+* certificate: user-specific certificate holding the `CanSignDocument:yes` attribute and the public key for verifying the signature. Should be issued by a CA that is either the root CA stored in the chaincode or part of a certificate chain thereof.
 * signature: issued signature for given payload using the user-specfic key pair
 
 # 2. createStorageKey() - Chaincode
