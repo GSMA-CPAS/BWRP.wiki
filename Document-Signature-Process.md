@@ -8,7 +8,7 @@ The signaure process is depicted in the following diagram, please also note the 
 
 # 1. sign() - Key Management System
 
-**Parameter**: signaturePayload := MSP `<concat>` referenceId `<concat>` hash(referenceId `<concat>` payloadHash)
+**Parameter**: signaturePayload := hash(MSP `<concat>` referenceId `<concat>` hash(referenceId `<concat>` payloadHash))
 
 `` <concat> := `:` ``
 
