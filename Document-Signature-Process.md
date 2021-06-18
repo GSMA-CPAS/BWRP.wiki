@@ -8,9 +8,13 @@ The signaure process is depicted in the following diagram, please also note the 
 
 # 1. sign() - Key Management System
 
-**Parameter**: signaturePayload := hash(MSP `<concat>` referenceId `<concat>` hash(referenceId `<concat>` payloadHash))
+**Parameter**: signaturePayload := hash(MSP `<concat>` referenceId `<concat>` referenceValue)
 
 `` <concat> := `:` ``
+
+`referenceValue := hash(referenceId <concat> payloadHash)`
+
+`referenceValue` refers to the reference payload link.
 
 **Returns**: signature: {algrorithm, certificate, signature}
 
