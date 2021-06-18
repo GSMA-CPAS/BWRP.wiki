@@ -51,7 +51,7 @@ Computes:
 
 ```
 referenceKey := hash(referenceId)
-rerferenceValue := hash(referenceId <concat> payloadHash)
+referenceValue := hash(referenceId <concat> payloadHash)
 ```
 
 **Returns**: referenceKey, referenceValue
