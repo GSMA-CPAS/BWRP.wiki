@@ -66,7 +66,7 @@ Example:
 }
 ```
 
-
+**11. Both Min and min in usages shall be supported.**
 
 
 
