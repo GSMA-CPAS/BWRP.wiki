@@ -66,7 +66,9 @@ Example:
 }
 ```
 
-**11. Both Min and min in usages shall be supported.**
+**11. Both Min and min units in usage field shall be supported.**
+
+The usage field in a usage report.
 
 
 
