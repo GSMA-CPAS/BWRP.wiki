@@ -6,19 +6,19 @@ This page can be used to upload a tested dataset for MVP1.
 * Vodafone: 
 Contact: elira.klosi1@vodafone.com 
 
-  * [dataset_Elira_20210601.zip](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6575941/dataset_Elira_01062021.zip)
+  * [dataset_Elira_20210601.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6817763/dataset_Elira_20210601.zip)
 
 * Deutsche Telekom:
 Contact: Federico-Claudio.Homberg@telekom.de 
 
-  * V1: [dataset_Federico_20210601_v1.zip](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6575961/Federico_V1_01062021.zip)
-  * V2: [dataset_Federico_20210601_v2.zip](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6575974/dataset_Federico_V2_01062021.zip)
+  * V1: [dataset_Federico_20210601_v1.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6817768/dataset_Federico_20210601_v1.zip)
+  * V2: [dataset_Federico_20210601_v2.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6817772/dataset_Federico_20210601_v2.zip)
 
 * Orange:
 Contact: pascal.dejardin@orange.com
 
-  * V1: [dataset_Pascal_20210601_v1.zip](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6575999/dataset_Pascal_20210601_v1.zip)
-  * V2: [dataset_Pascal_20210601_v2.zip](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6576018/dataset_Pascal_20210601_v2.zip)
+  * V1: [dataset_Pascal_20210601_v1.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6817773/dataset_Pascal_20210601_v1.zip)
+  * V2: [dataset_Pascal_20210601_v2.zip](https://github.com/GSMA-CPAS/BWRP-UI/files/6817777/dataset_Pascal_20210601_v2.zip)
 
 
 
