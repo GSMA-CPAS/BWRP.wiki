@@ -109,286 +109,117 @@ Zones (&quot;zones&quot;) under MOC are defined as JSON array to accommodate mor
 Sub-services under &quot;data&quot; services are defined as JSON array to accommodate more than one sub-service in case any new addition to the list is made.
 
 # Sample JSON
-
+```
 {
-
-&quot;header&quot;: {
-
-&quot;version&quot;: &quot;1.0&quot;,
-
-&quot;type&quot;: &quot;contract&quot;,
-
-&quot;msps&quot;: {
-
-&quot;DTAG&quot;: {
-
-&quot;minSignatures&quot;: 2
-
-},
-
-&quot;TMUS&quot;: {
-
-&quot;minSignatures&quot;: 2
-
+	"header": {
+		"version": "1.0",
+		"type": "settlement",
+                "mspOwner": "DTAG"
+		"context": "home"
+	},
+	"body": {
+		"fromdate": "",
+		"todate": "",
+		"inbound": {
+			"currency": "EUR",
+			"services": {
+				"voice": {
+					"MOC": {
+						"local": 8192.25,
+						"backHome": 278.56,
+						"international": 897.14,
+						"premium": 92.78,
+						"ROW": 34.11,
+					},
+					"MTC": 2918.56
+				},
+				"SMS": {
+					"MO": 254.67,
+					"MT": 0.00
+				},
+				"data": [{
+						"name": "GPRS",
+						"value": 967.00
+					},
+					{
+						"name": "M2M",
+						"value": 0.00
+					},
+					{
+						"name": "NB-IOT",
+						"value": 5.65
+					},
+					{
+						"name": "LTE-M",
+						"value": 4.23
+					},
+					{
+						"name": "VoLTE",
+						"value": 7834.98
+					},
+					{
+						"name": "ViLTE",
+						"value": 4.34
+					},
+					{
+						"name": "signalling",
+						"value": 0.00
+					}
+				]
+			}
+		},
+		"outbound": {
+			"currency": "EUR",
+			"services": {
+				"voice": {
+					"MOC": {
+						"local": 8309.07,
+						"backHome": 83.00,
+						"premium": 309.00,
+						"international": 135.09,
+						"ROW": 0.00,
+					},
+					"MTC": 89.49
+				},
+				"SMS": {
+					"MO": 342.09,
+					"MT": 0.00
+				},
+				"data": [{
+						"name": "GPRS",
+						"value": 534.67
+					},
+					{
+						"name": "M2M",
+						"value": 2.11
+					},
+					{
+						"name": "NB-IOT",
+						"value": 0.0
+					},
+					{
+						"name": "LTE-M",
+						"value": 0.0
+					},
+					{
+						"name": "VoLTE",
+						"value": 1243.67
+					},
+					{
+						"name": "ViLTE",
+						"value": 2.65
+					},
+					{
+						"name": "signalling",
+						"value": 0.00
+					}
+				]
+			}
+		}
+	}
 }
+```
 
-},
-
-&quot;state&quot;: &quot;NOT APPROVED&quot;,
-
-},
-
-&quot;body&quot;: {
-
-&quot;fromdate&quot;: &quot;&quot;,
-
-&quot;todate&quot;: &quot;&quot;,
-
-&quot;ceVersion&quot;: &quot;0.3&quot;,
-
-&quot;Inbound&quot;: {
-
-&quot;tax&quot;: {
-
-&quot;rate&quot;: 4
-
-},
-
-&quot;currency&quot;: &quot;EUR&quot;,
-
-&quot;services&quot;: {
-
-&quot;voice&quot;: {
-
-&quot;MOC&quot;: {
-
-&quot;local&quot;: 8192.25,
-
-&quot;backHome&quot;: 278.56,
-
-&quot;international&quot;: 897.14,
-
-&quot;premium&quot;: 92.78,
-
-&quot;ROW&quot;: 34.11,
-
-&quot;zones&quot;: [{
-
-&quot;name&quot;: &quot;EU&quot;,
-
-&quot;value&quot;: 4.11
-
-},
-
-{
-
-&quot;name&quot;: &quot;EEA&quot;,
-
-&quot;value&quot;: 6.34
-
-}
-
-]
-
-},
-
-&quot;MTC&quot;: 2918.56
-
-},
-
-&quot;SMS&quot;: {
-
-&quot;MO&quot;: 254.67,
-
-&quot;MT&quot;: 0.00
-
-},
-
-&quot;data&quot;: [{
-
-&quot;name&quot;: &quot;GPRS&quot;,
-
-&quot;value&quot;: 967.00
-
-},
-
-{
-
-&quot;name&quot;: &quot;M2M&quot;,
-
-&quot;value&quot;: 0.00
-
-},
-
-{
-
-&quot;name&quot;: &quot;NB-IOT&quot;,
-
-&quot;value&quot;: 5.65
-
-},
-
-{
-
-&quot;name&quot;: &quot;LTE-M&quot;,
-
-&quot;value&quot;: 4.23
-
-},
-
-{
-
-&quot;name&quot;: &quot;VoLTE&quot;,
-
-&quot;value&quot;: 7834.98
-
-},
-
-{
-
-&quot;name&quot;: &quot;ViLTE&quot;,
-
-&quot;value&quot;: 4.34
-
-},
-
-{
-
-&quot;name&quot;: &quot;signalling&quot;,
-
-&quot;value&quot;: 0.00
-
-}
-
-]
-
-}
-
-},
-
-&quot;Outbound&quot;: {
-
-&quot;tax&quot;: {
-
-&quot;rate&quot;: 6
-
-},
-
-&quot;currency&quot;: &quot;SDR&quot;,
-
-&quot;services&quot;: {
-
-&quot;voice&quot;: {
-
-&quot;MOC&quot;: {
-
-&quot;local&quot;: 8309.07,
-
-&quot;backHome&quot;: 83.00,
-
-&quot;premium&quot;: 309.00,
-
-&quot;international&quot;: 135.09,
-
-&quot;ROW&quot;: 0.00,
-
-&quot;zones&quot;: [{
-
-&quot;name&quot;: &quot;EU&quot;,
-
-&quot;value&quot;: 1.02
-
-},
-
-{
-
-&quot;name&quot;: &quot;EEA&quot;,
-
-&quot;value&quot;: 3.02
-
-}
-
-]
-
-},
-
-&quot;MTC&quot;: 89.49
-
-},
-
-&quot;SMS&quot;: {
-
-&quot;MO&quot;: 342.09,
-
-&quot;MT&quot;: 0.00
-
-},
-
-&quot;data&quot;: [{
-
-&quot;name&quot;: &quot;GPRS&quot;,
-
-&quot;value&quot;: 534.67
-
-},
-
-{
-
-&quot;name&quot;: &quot;M2M&quot;,
-
-&quot;value&quot;: 2.11
-
-},
-
-{
-
-&quot;name&quot;: &quot;NB-IOT&quot;,
-
-&quot;value&quot;: 0.0
-
-},
-
-{
-
-&quot;name&quot;: &quot;LTE-M&quot;,
-
-&quot;value&quot;: 0.0
-
-},
-
-{
-
-&quot;name&quot;: &quot;VoLTE&quot;,
-
-&quot;value&quot;: 1243.67
-
-},
-
-{
-
-&quot;name&quot;: &quot;ViLTE&quot;,
-
-&quot;value&quot;: 2.65
-
-},
-
-{
-
-&quot;name&quot;: &quot;signalling&quot;,
-
-&quot;value&quot;: 0.00
-
-}
-
-]
-
-}
-
-}
-
-}
-
-}
 
 ## MS Word version:    
 [BWR_Settlement-Document-Structure_v2.0.docx](https://github.com/GSMA-CPAS/BWRP-discrepancy-service/files/6163439/BWR_Settlement-Document-Structure_v2.0.docx)
