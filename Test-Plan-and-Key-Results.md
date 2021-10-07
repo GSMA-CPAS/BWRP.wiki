@@ -8,8 +8,6 @@ This document details the testing that will be performed by the Mobileum team fo
 - Test environment and assumptions.
 - Issue reporting, tracking, and closing.
 
-# Testing Summary
-
 ## Scope of Testing
 
 ### In scope
@@ -26,11 +24,11 @@ Testing scope of the BWRP project includes the unit testing and integration test
 
 Currently, User Acceptance test or Regression test is not in the scope of the BWRP document.
 
-# Analysis of Scope and Test Focus Areas
+## Analysis of Scope and Test Focus Areas
 
 BWR will be tested based on the following components and features:
 
-## Components Specific Testing
+### Components Specific Testing
 
 - Blockchain Adapter and common adapter
   - Testing the APIs of adapter from the postman, record responses, and verify if appropriate HTTP status codes are returned.
@@ -58,7 +56,7 @@ BWR will be tested based on the following components and features:
 - Nginx
   - Reviewing nginx config parameters and crosschecking if all the OWASP rules have adhered. Also, suggest additional helpful parameters which can be included.
 
-## Chaincode Testing
+### Chaincode Testing
 
 - Testing the following functions from chaincode:
 
@@ -71,7 +69,7 @@ BWR will be tested based on the following components and features:
 - Try identifying scenarios where invoking a transaction withcertain request malfunctions and the chaincode exists. Also, suggest error handling for those areas.
 - Run SAST and SCA on chaincode and produce results.
 
-## General Testing
+### General Testing
 
 - Following are the testing of the scripts for start-up, chaincode deployment, network configuration, and ensuring proper logging at all the required places:
   - setup.sh
@@ -80,9 +78,9 @@ BWR will be tested based on the following components and features:
 - Testing crash and fault tolerance for all the containers.
 - Review the process in which the certificates are generated, managed, and renewed by the parties. Ensure that best practices are followed and suggest ways to eliminate certificate compromise.
 
-# Test Strategy
+## Test Strategy
 
-## Test level responsibility
+### Test level responsibility
 
 The following details the testing levels expected to be applied and the primary (P) and secondary (S) responsibility for performing this testing:
 
@@ -93,9 +91,7 @@ The following details the testing levels expected to be applied and the primary 
 | Integration Testing | S | P |
  |
 
-## Facility provision plan
-
-### Test environment
+## Test environment
 
 BWR project and its components must be tested on two server system (per say App01 and App02). The Operator specific HLF nodes, GSMA, and orderer nodes are distributed as per the following format:
 
