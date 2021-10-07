@@ -1,6 +1,5 @@
 # Test Plan
 
-## Scope
 
 This document details the testing that will be performed by the Mobileum team for the Blockchain Wholesale Roaming project. It defines the overall testing requirements and provides an integrated view of the project test activities. Its purpose is to document the following:
 
@@ -9,8 +8,6 @@ This document details the testing that will be performed by the Mobileum team fo
 - Issue reporting, tracking, and closing.
 
 ## Scope of Testing
-
-### In scope
 
 Testing scope of the BWRP project includes the unit testing and integration testing of the following defined BWR modules as checked in to Github till January 7, 2021:
 
