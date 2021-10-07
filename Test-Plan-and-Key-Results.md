@@ -1,56 +1,4 @@
-Blockchain Wholesale Roaming
-
-# **Blockchain Wholesale Roaming Project**
-
 # Test Plan
-
-_Purpose: To describe the scope of testing of BWRP_
-
-**Table of Contents**
-
-**[1. Overview 3](#_Toc60999914)**
-
-[1.1. Purpose 3](#_Toc60999915)
-
-[1.2. Scope 3](#_Toc60999916)
-
-**[2. Testing Summary 4](#_Toc60999917)**
-
-[2.1. Scope of Testing 4](#_Toc60999918)
-
-**[3. Analysis of Scope and Test Focus Areas 5](#_Toc60999919)**
-
-[3.1. Components Specific Testing 5](#_Toc60999920)
-
-[3.2. Chaincode Testing 6](#_Toc60999921)
-
-[3.3. General Testing 6](#_Toc60999922)
-
-**[4. Test Strategy 7](#_Toc60999923)**
-
-[4.1. Test level responsibility 7](#_Toc60999924)
-
-[4.2. Facility provision plan 7](#_Toc60999925)
-
-[4.3. Testing Tools 7](#_Toc60999926)
-
-**[5. Assumptions and Dependencies 8](#_Toc60999927)**
-
-[5.1. Assumptions 8](#_Toc60999928)
-
-[5.2. Dependencies 8](#_Toc60999929)
-
-**[6. Definitions 9](#_Toc60999930)**
-
-# Overview
-
-## Purpose
-
-The purpose of this document is to define the scope of testing which is required for Blockchain Wholesale Roaming project. It covers the following:
-
-- Test scope, focus areas, and objectives.
-- Test strategy for the levels and types of test for this release.
-- Any risks, issues, assumptions, and test dependencies.
 
 ## Scope
 
@@ -73,7 +21,6 @@ Testing scope of the BWRP project includes the unit testing and integration test
 - BWRP-common-adapter
 - BWRP-blockchain-adapter
 
-Sprint cycle of testing is 2 weeks.
 
 ### Out of scope
 
@@ -86,21 +33,21 @@ BWR will be tested based on the following components and features:
 ## Components Specific Testing
 
 - Blockchain Adapter and common adapter
-  - Testing the APIs of adapter from postman, record responses, and verify if appropriate HTTP status codes are returned.
+  - Testing the APIs of adapter from the postman, record responses, and verify if appropriate HTTP status codes are returned.
   - Response time must be recorded. Also, to check if the APIs follow OpenAPI specifications.
   - Validate all Dockerfiles to check if any component is bloating up the image which is not required.
-  - Testing fault tolerant for nodejs code of the adapter.
+  - Testing fault tolerance for nodejs code of the adapter.
   - Load testing (with large payload) of APIs of the adapter and produce results of nodejs profiling and node event loop latency.
   - Testing common adapter local db: Mongodb.
 - Webapp
-  - To verify if user can create contract, sign and submit the same successfully.
+  - To verify if the user can create a contract, sign, and submit the same successfully.
   - Test the usage and settlement processes.
 - Web-App-DB
   - Testing DB crash tolerance and verify if it is self-reconnecting.
 - Certificate Authority
-  - Review method to register, enrol, revoke users, and storage of their certificates.
+  - Review method to register, enroll, revoke users, and storage of their certificates.
 - HLF Peer
-  - Ensuring if data is persisted and container can auto recover after crash.
+  - Ensuring if data is persisted and container can auto recover after a crash.
 - CouchDB-peer
   - DB Availability.
   - Crash tolerance and verify if it is self-reconnecting.
@@ -109,7 +56,7 @@ BWR will be tested based on the following components and features:
   - Testing chaincode with all functions triggered through peer invoke commands from CLI.
 - Certificate Authority DB
 - Nginx
-  - Reviewing nginx config parameters and crosschecking if all the OWASP rules are adhered. Also, suggest additional helpful parameters which can be included.
+  - Reviewing nginx config parameters and crosschecking if all the OWASP rules have adhered. Also, suggest additional helpful parameters which can be included.
 
 ## Chaincode Testing
 
@@ -182,5 +129,5 @@ The following tools and documents are used for testing:
 - Dummy contract, usage data will be used to test various transaction flows and respective APIs&#39;
 - All the databases used will have required indexes.
 
+Key Results
 
-Blockchain Wholesale Roaming, version 0.1 Page 1 of 11
