@@ -112,8 +112,6 @@ The following tools and documents are used for testing:
 | Test case management | Microsoft Excel |
 | Defect management | Defects will be raised/ tracked on GitHub |
 
-# Assumptions
-
 ## Assumptions
 
 - The official images of HLF components from Dockerhub will be used as per the code committed in GitHub.
@@ -122,5 +120,17 @@ The following tools and documents are used for testing:
 - Dummy contract, usage data will be used to test various transaction flows and respective APIs&#39;
 - All the databases used will have required indexes.
 
-Key Results
+# Key Results
+
+## This is a list of all the test cases performed on the different modules. 
+
+* Chaincode - Tested directly through peer commands and below is spreadsheet with test cases and results - [Link](https://github.com/GSMA-CPAS/BWRP-chaincode/wiki/test/BWR_Chaincode_Testing.xlsx)
+
+* Blockchain Adapter - Tested directly through postman test suite. Attached postman collection - [Link](https://github.com/GSMA-CPAS/BWRP-blockchain-adapter/BlockchainAdapterPostman.json)
+
+* Common Adapter - Tested directly through postman test suite. Also chai/mocha test suite can be found at - [Link](https://github.com/GSMA-CPAS/BWRP-common-adapter/tree/master/server/test)
+
+* Atomic Setup - Tested scripts manually and added results here - [Link](https://github.com/GSMA-CPAS/BWRP/tree/master/atomic_setup/tests/Atomic_Setup_TestCases.xlsx)
+
+* BWRP Ledger Benchmark Testing - Stress testing on single peer with simultaneous requests - [Link](https://github.com/GSMA-CPAS/BWRP/wiki/test/BWRP_Ledger_Benchmark_Testing.docx)
 
