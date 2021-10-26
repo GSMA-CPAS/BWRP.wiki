@@ -140,3 +140,8 @@ The following tools and documents are used for testing:
 - The network is expected to grow with such a huge number of nodes added onto it eventually. It has been observed in a few instances in the atomic setup where the transactions are taking much longer to get through than expected time.
 - One of the contributing factors to the above is speculated to be the endorsement policy which is set to MAJORITY in the channel config file. Once we have a significant number of nodes running across geography on public IPs, we might need to revisit the endorsement policy or find some other solution to address latency issue.
 - Some selected peers are placed under monitoring in Grafana which might help us figure out the latency root cause.
+
+- Regarding endorsement policy, it can be anything we agree to collectively. For instance:-
+  - A simple majority (as long X% vote higher vote wins)
+  - Threshold-based (the moment we get x positive endorsements, commit.. if negative x endorsements, abort)
+  - A small-dedicated endorser group (right now the model is operator only nodes, but in future, if vendor nodes might be required, it could be collective)
