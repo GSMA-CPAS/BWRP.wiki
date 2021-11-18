@@ -44,3 +44,15 @@ BWRP uses a single blockchain channel, which contains all transactions by all or
 Private data is shared by querying chaincode on the partner organization's peer. As only a query is executed, neither a transaction is stored on the ledger, nor is information leaked to other organizations or orderers. After retrieving a document, it is stored in a local transient storage. The chaincode uses HLF's couch DB to store the retrieved document. For complex queries, the document may be replicated to another database at a later stage.
 
 Click [here](https://github.com/GSMA-CPAS/BWRP/wiki/Off-chain-document-exchange) for a detailed description of the data sharing process.
+
+## Test Network Administration and Governance
+
+For technical and operational reasons one organisation on the network is operating as the main/admin organisation of the network.
+This admin organisation (GSMA) currently has the full control and permissions to:
+
+* update the channel configuration
+* adding organisations to the channel
+* control and provide access to central CA service for issuing intermediate certs for starting organisation CA service
+* approve chaincode commits on the channel
+
+A majority of organisations is needed to endorse all other transactions on the ledger. When it comes to production use, these policies can be changed depending on the requirements that the participating members define.
