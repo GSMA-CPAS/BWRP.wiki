@@ -17,7 +17,7 @@ Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](http
 * To pick up a task, developers should assign the issue to themselves.
 * As soon as work on an issue starts, the ticket should be moved to the `in progress` column of the board.
 * After finalizing work in a branch, a pull request is to be issued that is connected to the issue.
-* After review, the pull request may be merged if no further adjustments are required.
+* After review by the maintainers, the pull request may be merged if no further adjustments are required.
 * In case all tasks are finished and the respective branches are merged, the issue is closed.
 * Finally, the issue is moved to the `done` column on the projects board.
 
