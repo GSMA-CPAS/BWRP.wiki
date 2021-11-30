@@ -4,8 +4,47 @@
 The calculation engine module consists of a set of APIs and an engine package.  
 Conversion takes place from the API model into the engine model.  
 
+## Charging Models
+
+A charging model defines the specific calculation that is carried out on a service. 
+
+### Charging plan
+
+A charging plan is either a ratingplan or a ratioplan.  
+* A ratingplan is a list of tiers/threshold and a formula in the form of `FixedPrice + LinearPrice * Volume`. The total charge is the sum over these tiers. For every tier the volume can be calculate as follow. `V = max(0, min((VI-X1), X2-X1))` Where `X1` and `X2` are from and to and `VI` is the input volume. If To is INF then X2 = float64.max.  
+* A ratioplan is used for balanced / unbalanced calculations, usage data for both inbound and outbound is required for this calculation to be successful. Both balanced and unbalanced are a set of tiers/threshold and use the same formula as for the ratingplan. The VI(balanced) = min(VH, VV), where VH is the home volume, and VV is the visitor volume. With this VI(balanced) the balanced rate is calculated. The unbalanced rate is calculated with VI(unbalanced) = max(0, HV-VI(balanced)) and VI(unbalanced) > 0.
+
+### Roadmap
+
+As of MVP-1, BWR supports charging models such as flat rate, tiers (incremental / back-to-first), etc.
+Certain other charging models which were discussed, but were not part of MVP-1, are listed below:
+
+* International calling tariff
+  * This is similar to flat rate but focusses on international calls
+
+* Threshold rate
+  * Different rates are dependent on volumes. For example - Stepped rates/Incremental/Tiered charging model - Volumes rated differently at different tiers. For example - 0-10,000MB charged at 50 SDRs per MB && 10,001-25,000 charged at 25 SDRs per MB
+
+* Traffic commitment
+  * Roaming Partner commits to a certain level of traffic usage. Need to pay for committed traffic regardless of whether commitment met or not.
+
+* Revenue commitment
+  * Roaming Partner commits to a certain level of payment based on the ‘standard IOT’. RP commits to payment of 10,000 SDRs per month regardless of usage for a specific period
+
+* Access charge/Network usage with or without bonus
+  * Financial commitment per year that may be paid in installments. RP commits to a payment of 100,000 SDRs per year for unlimited usage
+
+* Wholesale day pass/Fixed-charge/Count
+  * One price per day/agreed period regardless of usage. It may be applied for a specific Event/Period E.g. Rugby World Cup
+
+* Bill & Keep or Cost Cap
+  * No payment made up to a certain value or flat rate up until an agreed value
+
+* Sponsored
+  * Sponsored Roaming is where one MNO manages roaming for another – could be network extension or an MNO hosting an MVNO
+
 ## API
-The calculation engine module provides an API to request calculation of a given discount agreement and usage data.
+The calculation engine module provides an API to request the calculation of a given discount agreement and usage data.
 The result is the deal value per (sub)service that can be used for settlements.  
 
 URL:  
@@ -484,7 +523,7 @@ Example:
 The API body is converted to the Engine contract model, usage data is aggregated by service and homeTadig/visitorTadig set.  
 
 ## Engine
-The calculation engine is a library that given a **Usage Data** and a **Contract** calculates the deal value of every service.  
+The calculation engine is a library that gives a **Usage Data** and a **Contract** calculates the deal value of every service.  
 
 **Important:**  
 The usage data and discount agreement are linked through the homeTadig(s) and visitorTadig(s):  
@@ -497,12 +536,4 @@ The following picture is a general overview of the calculation engine.
 
 
 
-# Charging Models
 
-A charging model defines the specific calculation that is carried out on a service. 
-
-## Charging plan
-
-A charging plan is either a ratingplan or a ratioplan.  
-* A ratingplan is a list of tiers/threshold and a formula in the form of `FixedPrice + LinearPrice * Volume`. The total charge is the sum over these tiers. For every tier the volume can be calculate as follow. `V = max(0, min((VI-X1), X2-X1))` Where `X1` and `X2` are from and to and `VI` is the input volume. If To is INF then X2 = float64.max.  
-* A ratioplan is used for balanced / unbalanced calculations, usage data for both inbound and outbound is required for this calculation to be successful. Both balanced and unbalanced are a set of tiers/threshold and use the same formula as for the ratingplan. The VI(balanced) = min(VH, VV), where VH is the home volume, and VV is the visitor volume. With this VI(balanced) the balanced rate is calculated. The unbalanced rate is calculated with VI(unbalanced) = max(0, HV-VI(balanced)) and VI(unbalanced) > 0.
