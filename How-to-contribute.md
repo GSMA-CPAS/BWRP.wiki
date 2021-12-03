@@ -1,3 +1,6 @@
+## License
+All submissions must adhere to the repository's license and respective license headers must be applied to committed files. The project should be reuse compliant. We recommend the use of the [reuse CLI](https://reuse.software/tutorial/) to test compliance before pushing changes.
+
 ## Branch
 To separate different concerns while developing, please create feature branches following the following schema:
 
