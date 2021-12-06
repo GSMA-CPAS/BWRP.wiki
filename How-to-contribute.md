@@ -1,16 +1,10 @@
-## License
-All submissions must adhere to the repository's license and respective license headers must be applied to committed files. The project should be reuse compliant. We recommend the use of the [reuse CLI](https://reuse.software/tutorial/) to test compliance before pushing changes.
+## Steps to Contribute
 
-## Branch
-To separate different concerns while developing, please create feature branches following the following schema:
+Should you wish to work on an issue, please claim it first by commenting on the GitHub issue that you want to work on. This is to prevent duplicated efforts from other contributors on the same issue.
 
-`{acronym}-{feature-name}`
+If you have questions about one of the issues, please comment on them, and one of the maintainers will clarify.
 
-For example, John Doe may use:
-
-`jd-extended-authentication`
-
-## Issues
+## Issues and Planning
 Please create issues for tracking bugs and feature requests in the respective repositories.
 
 Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](https://github.com/orgs/GSMA-CPAS/projects)
@@ -23,6 +17,35 @@ Issues are tracked in the projects board of the GSMA-CPAS group: [Projects](http
 * After review by the maintainers, the pull request may be merged if no further adjustments are required.
 * In case all tasks are finished and the respective branches are merged, the issue is closed.
 * Finally, the issue is moved to the `done` column on the projects board.
+
+## Branch
+To separate different concerns while developing, please create feature branches following the following schema:
+
+`{acronym}-{feature-name}`
+
+For example, John Doe may use:
+
+`jd-extended-authentication`
+
+## Pull Request Checklist
+
+* Branch from the master branch and, if needed, rebase to the current master branch before submitting your pull request. If it doesn't merge cleanly with master you may be asked to rebase your changes.
+
+* Commits should be as small as possible while ensuring that each commit is correct independently (i.e., each commit should compile and pass tests).
+
+* Test your changes as thoroughly as possible before you commit them. Preferably, automate your test by unit/integration tests. If tested manually, provide information about the test scope in the PR description (e.g. “Test passed: Upgrade version from 0.42 to 0.42.23.”).
+
+* Create _Work In Progress [WIP]_ pull requests only if you need clarification or an explicit review before you can continue your work item.
+
+* If your patch is not getting reviewed or you need a specific person to review it, you can @-reply a reviewer asking for a review in the pull request or a comment
+
+* Post review:
+  * If a review requires you to change your commit(s), please test the changes again.
+  * Amend the affected commit(s) and force push onto your branch.
+  * Set respective comments in your GitHub review to resolved.
+
+## License
+All submissions must adhere to the repository's license and respective license headers must be applied to committed files. The project should be reuse compliant. We recommend the use of the [reuse CLI](https://reuse.software/tutorial/) to test compliance before pushing changes.
 
 ## Versioning
 To indicate compatible components, tags are used.
