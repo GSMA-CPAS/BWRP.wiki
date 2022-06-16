@@ -1,5 +1,10 @@
 This wiki contains conceptual information about the BWRP project.
 
+## Project background
+On the direction of the GSMA board, the Blockchain for Wholesale Roaming (BWR) initiative was created to develop a reference industry implementation and common standardised building blocks for future industry blockchain implementations. The remit of BWR is to understand operator business requirements and evaluate how blockchain technology can meet these and to assess the benefits of using blockchain technology in the context of end-to-end wholesale roaming clearing and settlement business. The first Minimal Viable Product (MVP) focused on creating common modular architectural components and developing an application for discounting settlement process. This document sets out the outcome of the first MVP and the benefits of using blockchain technology. The purpose is to inform future MVPs and commercial wholesale roaming solutions.
+
+More information on the project can be found [here](https://www.gsma.com/newsroom/resources/gsma-blockchain-for-wholesale-roaming-mvp-report/).
+
 ## General technical descriptions
 * [General architecture](https://github.com/GSMA-CPAS/BWRP/wiki/General-architecture)
 * [Signatures](https://github.com/GSMA-CPAS/BWRP/wiki/Signatures)
