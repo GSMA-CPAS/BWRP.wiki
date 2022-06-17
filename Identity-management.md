@@ -77,5 +77,5 @@ Configuration in default.json
 
 ## Certificate Authority
 
-The creation of certificates is done by an external certificate authority. It is called by the web UI once the users' private key and CSR are generated and it retures the created certificate, which is stored back in the HSM.
+The creation of certificates is done by an external certificate authority. It is called by the web UI once the users' private key and CSR are generated and it retures the created certificate, which is stored back in the HSM. The CA exposes 2 endpoints used for identity management - **enroll** and **register**.
 
