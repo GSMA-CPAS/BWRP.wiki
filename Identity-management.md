@@ -1,25 +1,35 @@
 # Identity management in Webapp
 
-Each user in the application owns cryptographic keys and certificates used to sign contracts. In order to provide an extra level of security, the UI uses CertAuthManager component as an interface to HSM (Hardware Security Module) which role is to store cryptographic keys and execute cryptographic operations like creating signatures using the keys. Thus, the sensitive operations are abstracted to an external to the UI HSM module eliminating the need to store private keys, certificates in file system or plain configuration and also using other libraries to execute operations with those keys.
+User's identities are used to sign contracts, which prove the users identity and that those users can be trusted and have the rights to sign the contract. Identities are represented by TLS certificates (public and private key pairs). 
 
-## HSM
+The identities are generated and used by the Web UI for each user and a signature is created whenever a contract is signed. To do so, the Web UI uses a Hardware Security Module (HSM) to store the key and certifacte pairs and also to create users' signatures. This has several advantages:
+- private keys are stored securely and encrypted in HSM
+- cryptographic operations are delegated to HSM
 
-Operation
-- step1
-- step2
-
+## Identity management diagram
 
 ![image](https://user-images.githubusercontent.com/211480/174271766-230abee0-b48f-4b2c-8fc5-f57e3ed92f5e.png)
 
-SoftHSM library
-- docker integration
-- setup
+# Modules
 
-Wallet
-- 
+## HSM
 
-CertAuthAdapter
-- 
+Reference - [SoftHSMv2 at Github](https://github.com/opendnssec/SoftHSMv2)
+
+We use a SoftHSMv2 which is an open-source implementation of the PKCS11 protocol used to communicate with any HSMs. It is integrated as linux shared library along with several CMD utilities on the same Docker container where the web UI is running. 
+
+Operations:
+- generate private key and CSR
+- retrie CSR (used to generate certificate by external CA)
+- create signature
+
+## Wallet
+
+A library used by the frontend to store users' identities. The users' keys and certificates are stored in HSM but references are stored as part of the users' identity in the wallet.
+
+## CertAuthAdapter
+
+A library in web UI using Wallet and HSM
 
 
 
