@@ -2,7 +2,7 @@
 
 User's identities are used to sign contracts, which prove the users identity and that those users can be trusted and have the rights to sign the contract. Identities are represented by TLS certificates (public and private key pairs). 
 
-The identities are generated and used by the Web UI for each user and a signature is created whenever a contract is signed. To do so, the Web UI uses a Hardware Security Module (HSM) to store the key and certifacte pairs and also to create users' signatures. This has several advantages:
+The identities are generated and used by the Web UI for each user and a signature is created whenever a contract is signed. To do so, the Web UI uses a Hardware Security Module (HSM) to store the key and certificate pairs and also to create users' signatures. This has several advantages:
 - private keys are stored securely and encrypted in HSM
 - cryptographic operations are delegated to HSM
 
@@ -20,7 +20,7 @@ We use a SoftHSMv2 which is an open-source implementation of the PKCS11 protocol
 
 Operations:
 - generate private key and CSR
-- retrie CSR (used to generate certificate by external CA)
+- retrieve CSR (used to generate certificate by CA)
 - create signature
 
 Docker setup:
@@ -77,5 +77,5 @@ Configuration in default.json
 
 ## Certificate Authority
 
-The creation of certificates is done by an external certificate authority. It is called by the web UI once the users' private key and CSR are generated and it retures the created certificate, which is stored back in the HSM. The CA exposes 2 endpoints used for identity management - **enroll** and **register**.
+The creation of certificates is done by a certificate authority. It is called by the web UI once the users' private key and CSR are generated and it returns the created certificate, which is stored back in the HSM. The CA exposes 2 endpoints used for identity management - **enroll** and **register**.
 
