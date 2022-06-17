@@ -23,6 +23,20 @@ Operations:
 - retrie CSR (used to generate certificate by external CA)
 - create signature
 
+Docker setup:
+```docker
+RUN git clone https://github.com/opendnssec/SoftHSMv2
+WORKDIR /tmp/SoftHSMv2/
+RUN sh autogen.sh \
+    && ./configure --disable-gost --disable-dependency-tracking \
+    && make && make install
+```
+
+Initial configuration:
+```sh
+docker exec -ti webapp-dtag softhsm2-util --init-token --slot 0 --label "fabric" --pin 71811222 --so-pin 1234
+```
+
 ## Wallet
 
 A library used by the frontend to store users' identities. The users' keys and certificates are stored in HSM but references are stored as part of the users' identity in the wallet.
