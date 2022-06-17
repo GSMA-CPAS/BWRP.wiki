@@ -45,6 +45,36 @@ A library used by the frontend to store users' identities. The users' keys and c
 
 A library in web UI using Wallet and HSM
 
+Configuration in default.json
+```json
+    "CertAuthAdapter": {
+      "classPath": "/adapters/ca/v1/CertAuthAdapter",
+      "config": {
+        "url": "",
+        "caName": "",
+        "adminEnrollmentId": "admin",
+        "adminEnrollmentSecret": "",
+        "userEnrollmentSecret": "",
+        "userEnrollmentRole": "client",
+        "userEnrollmentAffiliation": "",
+        "userEnrollmentMax": -1,
+        "tlsOptions": {
+          "trustedRoots": [],
+          "verify": false
+        },
+        "hsm": {
+          "enabled": false,
+          "lib": "/usr/local/lib/softhsm/libsofthsm2.so",
+          "pin": "",
+          "slot": 0,
+          "usertype": 1,
+          "readwrite": false
+        }
+      }
+    },
+
+```
+
 ## Certificate Authority
 
 The creation of certificates is done by an external certificate authority. It is called by the web UI once the users' private key and CSR are generated and it retures the created certificate, which is stored back in the HSM.
