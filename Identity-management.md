@@ -31,5 +31,7 @@ A library used by the frontend to store users' identities. The users' keys and c
 
 A library in web UI using Wallet and HSM
 
+## Certificate Authority
 
+The creation of certificates is done by an external certificate authority. It is called by the web UI once the users' private key and CSR are generated and it retures the created certificate, which is stored back in the HSM.
 
